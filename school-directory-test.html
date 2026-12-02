@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <title>School Directory Test | SCHOOL X</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #f3f6fb;
+      color: #10213d;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 40px auto;
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    }
+
+    h1 { color: #071a35; }
+
+    button {
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #071a35;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    pre {
+      background: #f1f4f9;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .school {
+      padding: 15px;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .success { color: #16834b; }
+    .error { color: #c62828; }
+  </style>
+</head>
+
+<body>
+<main>
+  <h1>SCHOOL X</h1>
+  <h2>School Directory Test</h2>
+
+  <p id="status">Checking authentication...</p>
+
+  <button id="loadButton" disabled>
+    Load My Schools
+  </button>
+
+  <div id="results"></div>
+  <pre id="output">Waiting...</pre>
+</main>
+
+<script type="module">
+  import {
+    auth,
+    onAuthStateChanged
+  } from "./assets/js/firebase.js";
+
+  const API =
+    "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+
+  const status = document.getElementById("status");
+  const button = document.getElementById("loadButton");
+  const output = document.getElementById("output");
+  const results = document.getElementById("results");
+
+  let currentUser = null;
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+
+    if (!user) {
+      status.textContent = "Please sign in first.";
+      status.className = "error";
+      button.disabled = true;
+      return;
+    }
+
+    if (!user.emailVerified) {
+      status.textContent = "Please verify your email.";
+      status.className = "error";
+      button.disabled = true;
+      return;
+    }
+
+    status.textContent = "Authenticated: " + user.email;
+    status.className = "success";
+    button.disabled = false;
+  });
+
+  button.addEventListener("click", async () => {
+    if (!currentUser) return;
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+    output.textContent = "Requesting school directory...";
+    results.innerHTML = "";
+
+    try {
+      const token = await currentUser.getIdToken(true);
+
+      const response = await fetch(
+        API + "/api/schools",
+        {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + token
+          }
+        }
+      );
+
+      const data = await response.json();
+
+      output.textContent = JSON.stringify(data, null, 2);
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Directory request failed");
+      }
+
+      if (data.schools.length === 0) {
+        results.textContent = "No active school workspaces found.";
+      }
+
+      data.schools.forEach((school) => {
+        const card = document.createElement("div");
+        card.className = "school";
+
+        const name = document.createElement("h3");
+        name.textContent = school.schoolName;
+
+        const details = document.createElement("p");
+        details.textContent =
+          "Role: " + school.role +
+          " | Type: " + school.institutionType +
+          " | Country: " + school.country;
+
+        const id = document.createElement("small");
+        id.textContent = "School ID: " + school.schoolId;
+
+        card.append(name, details, id);
+        results.appendChild(card);
+      });
+
+    } catch (error) {
+      output.textContent = "ERROR: " + error.message;
+      status.textContent = "Directory test failed.";
+      status.className = "error";
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Load My Schools";
+    }
+  });
+</script>
+</body>
+</html>
