@@ -136,6 +136,13 @@
       color: var(--navy);
     }
 
+    .setup-button {
+      background: var(--blue);
+      color: white;
+      margin-top: 18px;
+      display: inline-block;
+    }
+
     button:disabled {
       opacity: .6;
       cursor: not-allowed;
@@ -251,6 +258,17 @@
       line-height: 1.6;
     }
 
+    .selected-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .selected-actions a {
+      min-width: 150px;
+    }
+
     footer {
       text-align: center;
       color: #8792a3;
@@ -281,6 +299,14 @@
       }
 
       .section-heading .link-button {
+        width: 100%;
+      }
+
+      .selected-actions {
+        flex-direction: column;
+      }
+
+      .selected-actions a {
         width: 100%;
       }
     }
@@ -333,14 +359,35 @@
   </section>
 
   <section class="selected-panel" id="selectedPanel">
+
     <h3 id="selectedName">Selected workspace</h3>
 
     <p id="selectedDetails"></p>
 
     <p style="margin-top:10px">
-      Your workspace has been selected. The school management modules
-      will be connected in the next development stage.
+      Your workspace has been selected. Continue by completing
+      your school's profile and academic information.
     </p>
+
+    <div class="selected-actions">
+
+      <a
+        class="link-button setup-button"
+        id="setupSchoolButton"
+        href="./school-setup.html"
+      >
+        ⚙ Set Up School
+      </a>
+
+      <a
+        class="link-button secondary"
+        href="./school-directory-test.html"
+      >
+        View School Directory
+      </a>
+
+    </div>
+
   </section>
 
 </main>
@@ -357,7 +404,6 @@
     signOut
   } from "./assets/js/firebase.js";
 
-  // IMPORTANT: Correct Cloudflare Worker address
   const API =
     "https://school-x-api.wisdomebubedaniel2009.workers.dev";
 
@@ -367,6 +413,8 @@
   const avatar = document.getElementById("avatar");
   const logoutButton = document.getElementById("logoutButton");
   const selectedPanel = document.getElementById("selectedPanel");
+  const setupSchoolButton =
+    document.getElementById("setupSchoolButton");
 
   let currentUser = null;
   let loadingSchools = false;
@@ -438,6 +486,9 @@
     document.getElementById("selectedDetails").textContent =
       "Your selected workspace · " +
       institutionLabel(school.institutionType);
+
+    // Make sure the setup link carries the selected workspace.
+    setupSchoolButton.href = "./school-setup.html";
 
     selectedPanel.style.display = "block";
   }
@@ -560,7 +611,7 @@
         );
       });
 
-      // Restore previously selected workspace
+      // Restore previously selected workspace.
       const savedId = sessionStorage.getItem(
         "schoolXSelectedSchoolId"
       );
@@ -597,7 +648,7 @@
     }
   }
 
-  // Firebase authentication listener
+  // Firebase authentication listener.
   onAuthStateChanged(auth, async user => {
 
     if (!user) {
@@ -621,7 +672,7 @@
     await loadSchools(user);
   });
 
-  // Sign out
+  // Sign out.
   logoutButton.addEventListener("click", async () => {
 
     logoutButton.disabled = true;
