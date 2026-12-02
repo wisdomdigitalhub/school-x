@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10264a">
   <title>Register Your Institution | SCHOOL X</title>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -38,11 +39,7 @@
       box-shadow: 0 12px 45px #10264a0d;
     }
 
-    h1 {
-      color: #10264a;
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
+    h1 { color: #10264a; font-size: 27px; margin-bottom: 8px; }
 
     .intro {
       color: #65738a;
@@ -84,11 +81,7 @@
       box-shadow: 0 0 0 3px #2459a61a;
     }
 
-    .hint {
-      color: #7b8798;
-      font-size: 11px;
-      margin-top: 6px;
-    }
+    .hint { color: #7b8798; font-size: 11px; margin-top: 6px; }
 
     .notice {
       background: #f0f5ff;
@@ -112,12 +105,6 @@
 
     .terms input { width: auto; margin-top: 3px; }
 
-    .terms a, .login a {
-      color: #2459a6;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
     button {
       width: 100%;
       background: #10264a;
@@ -131,6 +118,20 @@
     }
 
     button:hover { background: #1c4074; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+
+    .message {
+      display: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success { display: block; background: #eaf8f0; color: #17633e; }
+    .message.error { display: block; background: #fff0f0; color: #a12b2b; }
 
     .login {
       text-align: center;
@@ -138,6 +139,8 @@
       color: #65738a;
       margin-top: 22px;
     }
+
+    a { color: #2459a6; text-decoration: none; font-weight: 700; }
 
     footer {
       text-align: center;
@@ -152,16 +155,19 @@
     }
   </style>
 </head>
-<body>
 
+<body>
   <div class="brand">SCHOOL <span>X</span></div>
 
   <main class="container">
     <h1>Register Your Institution</h1>
+
     <p class="intro">
       Create your SCHOOL X account and establish your institution's
       digital management workspace.
     </p>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
 
     <form id="registrationForm">
 
@@ -169,35 +175,33 @@
 
       <div class="field">
         <label for="ownerName">Full Name *</label>
-        <input id="ownerName" name="ownerName" type="text"
-          placeholder="Enter your full name" autocomplete="name" required>
+        <input id="ownerName" type="text" autocomplete="name"
+          placeholder="Enter your full name" required>
       </div>
 
       <div class="field">
         <label for="email">Email Address *</label>
-        <input id="email" name="email" type="email"
-          placeholder="Enter your email address"
-          autocomplete="email" required>
+        <input id="email" type="email" autocomplete="email"
+          placeholder="Enter your email address" required>
       </div>
 
       <div class="field">
         <label for="phone">Phone Number *</label>
-        <input id="phone" name="phone" type="tel"
-          placeholder="+234 800 000 0000"
-          autocomplete="tel" required>
+        <input id="phone" type="tel" autocomplete="tel"
+          placeholder="+234 800 000 0000" required>
       </div>
 
       <h2 class="section-title">Institution Information</h2>
 
       <div class="field">
         <label for="schoolName">Institution Name *</label>
-        <input id="schoolName" name="schoolName" type="text"
+        <input id="schoolName" type="text"
           placeholder="Enter your institution's official name" required>
       </div>
 
       <div class="field">
         <label for="institutionType">Institution Type *</label>
-        <select id="institutionType" name="institutionType" required>
+        <select id="institutionType" required>
           <option value="">Select institution type</option>
           <option value="nursery-primary">Nursery / Primary School</option>
           <option value="secondary">Secondary School</option>
@@ -212,7 +216,7 @@
 
       <div class="field">
         <label for="country">Country *</label>
-        <select id="country" name="country" required>
+        <select id="country" required>
           <option value="Nigeria" selected>Nigeria</option>
           <option value="Ghana">Ghana</option>
           <option value="Liberia">Liberia</option>
@@ -224,48 +228,48 @@
 
       <div class="field">
         <label for="state">State / Region *</label>
-        <input id="state" name="state" type="text"
-          placeholder="e.g. Abia State" required>
+        <input id="state" type="text" placeholder="e.g. Abia State" required>
       </div>
 
       <div class="field">
         <label for="city">City / Town *</label>
-        <input id="city" name="city" type="text"
-          placeholder="Enter city or town" required>
+        <input id="city" type="text" placeholder="Enter city or town" required>
       </div>
 
       <h2 class="section-title">Account Security</h2>
 
       <div class="field">
         <label for="password">Create Password *</label>
-        <input id="password" name="password" type="password"
-          minlength="12" autocomplete="new-password"
+        <input id="password" type="password" minlength="12"
+          autocomplete="new-password"
           placeholder="Create a strong password" required>
         <p class="hint">Use at least 12 characters.</p>
       </div>
 
       <div class="field">
         <label for="confirmPassword">Confirm Password *</label>
-        <input id="confirmPassword" name="confirmPassword"
-          type="password" minlength="12"
+        <input id="confirmPassword" type="password" minlength="12"
           autocomplete="new-password"
           placeholder="Enter your password again" required>
       </div>
 
       <div class="notice">
         <strong>Email verification required.</strong>
-        After registration, SCHOOL X will send a verification email.
-        Your school workspace will become accessible after verification
-        and successful secure account setup.
+        Firebase will send a verification link to your email.
+        You must verify your email before accessing SCHOOL X.
       </div>
 
       <label class="terms">
         <input type="checkbox" id="terms" required>
-        <span>I confirm that I am authorized to register this institution
-          and agree to the SCHOOL X terms and privacy policy.</span>
+        <span>
+          I confirm that I am authorized to register this institution
+          and agree to the SCHOOL X terms and privacy policy.
+        </span>
       </label>
 
-      <button type="submit">Create School Account</button>
+      <button id="submitButton" type="submit">
+        Create School Account
+      </button>
     </form>
 
     <div class="login">
@@ -277,26 +281,125 @@
     © <span id="year"></span> SCHOOL X. All rights reserved.
   </footer>
 
-  <script>
+  <script type="module">
+    import {
+      auth,
+      createUserWithEmailAndPassword,
+      sendEmailVerification,
+      updateProfile,
+      signOut
+    } from "./assets/js/firebase.js";
+
+    const form = document.getElementById("registrationForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
-    document.getElementById("registrationForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
 
-        const password = document.getElementById("password").value;
-        const confirmation =
-          document.getElementById("confirmPassword").value;
+    function friendlyError(error) {
+      const errors = {
+        "auth/email-already-in-use":
+          "This email already has a SCHOOL X account. Please sign in instead.",
+        "auth/invalid-email":
+          "Please enter a valid email address.",
+        "auth/weak-password":
+          "Your password is too weak. Please choose a stronger password.",
+        "auth/network-request-failed":
+          "Network error. Check your internet connection and try again.",
+        "auth/operation-not-allowed":
+          "Email and password registration is not enabled in Firebase.",
+        "auth/too-many-requests":
+          "Too many attempts. Please wait and try again."
+      };
 
-        if (password !== confirmation) {
-          alert("Your passwords do not match.");
-          return;
+      return errors[error.code] ||
+        "Registration could not be completed. Please try again. Error: " +
+        error.code;
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const ownerName = document.getElementById("ownerName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        showMessage("Your passwords do not match.", "error");
+        return;
+      }
+
+      if (password.length < 12) {
+        showMessage("Your password must contain at least 12 characters.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Creating your account...";
+      message.className = "message";
+
+      let createdUser = null;
+
+      try {
+        const credential = await createUserWithEmailAndPassword(
+          auth, email, password
+        );
+
+        createdUser = credential.user;
+
+        await updateProfile(createdUser, {
+          displayName: ownerName
+        });
+
+        await sendEmailVerification(createdUser, {
+          url: "https://wisdomdigitalhub.github.io/school-x/login.html",
+          handleCodeInApp: false
+        });
+
+        await signOut(auth);
+
+        form.reset();
+
+        showMessage(
+          "Your SCHOOL X authentication account has been created successfully. " +
+          "A verification email has been sent to " + email +
+          ". Open that email and click its verification link. " +
+          "After verifying, return here and sign in. " +
+          "Your school workspace will be provisioned through our secure setup process.",
+          "success"
+        );
+
+      } catch (error) {
+        if (createdUser) {
+          try {
+            await signOut(auth);
+          } catch (_) {}
+          
+          showMessage(
+            "Your authentication account was created, but the verification " +
+            "email could not be sent. Please contact support before trying " +
+            "to register again. Error: " + error.code,
+            "error"
+          );
+        } else {
+          showMessage(friendlyError(error), "error");
         }
 
-        alert("Registration interface ready. Secure Firebase registration will be connected in the next development stage.");
-      });
+        console.error("SCHOOL X registration error:", error);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Create School Account";
+      }
+    });
   </script>
-
 </body>
 </html>
