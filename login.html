@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264a">
+  <title>Sign In | SCHOOL X</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #17243a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      padding: 38px;
+      border-radius: 15px;
+      border: 1px solid #e5eaf2;
+      box-shadow: 0 15px 45px #10264a12;
+    }
+
+    .brand {
+      text-align: center;
+      color: #10264a;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .brand span { color: #2459a6; }
+
+    h1 {
+      color: #10264a;
+      font-size: 26px;
+      margin-bottom: 9px;
+    }
+
+    .intro {
+      color: #65738a;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 27px;
+    }
+
+    .field { margin-bottom: 19px; }
+
+    label {
+      display: block;
+      color: #33445e;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce3ed;
+      border-radius: 7px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #2459a6;
+      box-shadow: 0 0 0 3px #2459a61a;
+    }
+
+    .forgot {
+      text-align: right;
+      margin: -5px 0 23px;
+      font-size: 12px;
+    }
+
+    a {
+      color: #2459a6;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #10264a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1c4074; }
+
+    .register {
+      text-align: center;
+      color: #65738a;
+      font-size: 13px;
+      margin-top: 23px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 24px;
+      color: #65738a;
+    }
+
+    .message {
+      display: none;
+      background: #f0f5ff;
+      color: #344f78;
+      padding: 12px;
+      border-radius: 7px;
+      margin-bottom: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media(max-width: 480px) {
+      .container { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div class="brand">SCHOOL <span>X</span></div>
+
+    <h1>Welcome Back</h1>
+    <p class="intro">
+      Sign in to your SCHOOL X account to manage your institution.
+    </p>
+
+    <div class="message" id="message"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <div class="forgot">
+        <a href="#" id="forgotPassword">Forgot password?</a>
+      </div>
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <div class="register">
+      New to SCHOOL X?
+      <a href="register.html">Register your institution</a>
+    </div>
+
+    <a class="back" href="index.html">← Back to Homepage</a>
+  </main>
+
+  <script>
+    const message = document.getElementById("message");
+
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      message.style.display = "block";
+      message.textContent =
+        "The login interface is ready. Firebase authentication will be connected in the next development stage.";
+    });
+
+    document.getElementById("forgotPassword").addEventListener("click", function(event) {
+      event.preventDefault();
+
+      message.style.display = "block";
+      message.textContent =
+        "Password recovery will be available after Firebase authentication is connected.";
+    });
+  </script>
+
+</body>
+</html>
