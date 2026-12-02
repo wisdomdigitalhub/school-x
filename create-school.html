@@ -97,6 +97,7 @@
       border-radius: 8px;
       line-height: 1.6;
       overflow-wrap: anywhere;
+      white-space: pre-line;
     }
 
     .success { display: block !important; background: #e6f7ed; color: #166534; }
@@ -204,8 +205,7 @@
 <script type="module">
   import {
     auth,
-    onAuthStateChanged,
-    signOut
+    onAuthStateChanged
   } from "./assets/js/firebase.js";
 
   import {
@@ -214,6 +214,8 @@
 
   const API_URL =
     "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+
+  const DASHBOARD_URL = "./dashboard.html";
 
   const form = document.getElementById("schoolForm");
   const button = document.getElementById("submitButton");
@@ -235,6 +237,7 @@
     if (!user) {
       accountInfo.textContent = "You are not signed in.";
       button.disabled = true;
+
       showMessage(
         "Please sign in to SCHOOL X before creating a school.",
         "error"
@@ -245,6 +248,7 @@
     if (!user.emailVerified) {
       accountInfo.textContent = "Your email is not verified.";
       button.disabled = true;
+
       showMessage(
         "Please verify your email address before creating a school.",
         "error"
@@ -304,27 +308,46 @@
         );
       }
 
+      if (!result.school || !result.school.schoolId) {
+        throw new Error(
+          "The server confirmed creation but did not return a valid school ID."
+        );
+      }
+
+      // Save the newly created workspace selection.
+      sessionStorage.setItem(
+        "schoolXSelectedSchoolId",
+        result.school.schoolId
+      );
+
+      sessionStorage.setItem(
+        "schoolXSelectedSchoolName",
+        result.school.schoolName
+      );
+
       showMessage(
         "Your school workspace has been created successfully!\n\n" +
         "School: " + result.school.schoolName +
-        "\nSchool ID: " + result.school.schoolId +
-        "\nYour role: " + result.school.role +
-        "\n\nYour dashboard will be available after the next setup stage.",
+        "\nRedirecting you to your dashboard...",
         "success"
       );
 
-      form.reset();
+      button.textContent = "Opening Dashboard...";
 
-      document.getElementById("country").value = "Nigeria";
+      // Redirect after successful workspace creation.
+      window.setTimeout(() => {
+        window.location.replace(DASHBOARD_URL);
+      }, 1200);
 
     } catch (error) {
       console.error("School creation error:", error);
 
       showMessage(
-        error.message || "Unable to create your school workspace. Please try again.",
+        error.message ||
+        "Unable to create your school workspace. Please try again.",
         "error"
       );
-    } finally {
+
       button.disabled = !accountReady;
       button.textContent = "Create School Workspace";
     }
