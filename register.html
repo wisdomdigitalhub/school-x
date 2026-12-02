@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264a">
+  <title>Register Your Institution | SCHOOL X</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #17243a;
+      min-height: 100vh;
+      padding: 30px 16px;
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #10264a;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: #2459a6; }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      border: 1px solid #e5eaf2;
+      border-radius: 15px;
+      padding: 35px;
+      box-shadow: 0 12px 45px #10264a0d;
+    }
+
+    h1 {
+      color: #10264a;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      color: #65738a;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      color: #10264a;
+      font-size: 16px;
+      margin: 25px 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #33445e;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce3ed;
+      border-radius: 7px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      border-color: #2459a6;
+      box-shadow: 0 0 0 3px #2459a61a;
+    }
+
+    .hint {
+      color: #7b8798;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .notice {
+      background: #f0f5ff;
+      color: #344f78;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 22px 0;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 20px 0;
+      font-size: 12px;
+      color: #65738a;
+      line-height: 1.6;
+    }
+
+    .terms input { width: auto; margin-top: 3px; }
+
+    .terms a, .login a {
+      color: #2459a6;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    button {
+      width: 100%;
+      background: #10264a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1c4074; }
+
+    .login {
+      text-align: center;
+      font-size: 13px;
+      color: #65738a;
+      margin-top: 22px;
+    }
+
+    footer {
+      text-align: center;
+      color: #8290a3;
+      font-size: 11px;
+      margin-top: 25px;
+    }
+
+    @media(max-width: 550px) {
+      .container { padding: 24px 19px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brand">SCHOOL <span>X</span></div>
+
+  <main class="container">
+    <h1>Register Your Institution</h1>
+    <p class="intro">
+      Create your SCHOOL X account and establish your institution's
+      digital management workspace.
+    </p>
+
+    <form id="registrationForm">
+
+      <h2 class="section-title">School Owner Information</h2>
+
+      <div class="field">
+        <label for="ownerName">Full Name *</label>
+        <input id="ownerName" name="ownerName" type="text"
+          placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address *</label>
+        <input id="email" name="email" type="email"
+          placeholder="Enter your email address"
+          autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number *</label>
+        <input id="phone" name="phone" type="tel"
+          placeholder="+234 800 000 0000"
+          autocomplete="tel" required>
+      </div>
+
+      <h2 class="section-title">Institution Information</h2>
+
+      <div class="field">
+        <label for="schoolName">Institution Name *</label>
+        <input id="schoolName" name="schoolName" type="text"
+          placeholder="Enter your institution's official name" required>
+      </div>
+
+      <div class="field">
+        <label for="institutionType">Institution Type *</label>
+        <select id="institutionType" name="institutionType" required>
+          <option value="">Select institution type</option>
+          <option value="nursery-primary">Nursery / Primary School</option>
+          <option value="secondary">Secondary School</option>
+          <option value="combined">Primary and Secondary School</option>
+          <option value="college">College</option>
+          <option value="polytechnic">Polytechnic</option>
+          <option value="university">University</option>
+          <option value="vocational">Vocational / Training Institution</option>
+          <option value="other">Other Educational Institution</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="country">Country *</label>
+        <select id="country" name="country" required>
+          <option value="Nigeria" selected>Nigeria</option>
+          <option value="Ghana">Ghana</option>
+          <option value="Liberia">Liberia</option>
+          <option value="South Africa">South Africa</option>
+          <option value="Kenya">Kenya</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="state">State / Region *</label>
+        <input id="state" name="state" type="text"
+          placeholder="e.g. Abia State" required>
+      </div>
+
+      <div class="field">
+        <label for="city">City / Town *</label>
+        <input id="city" name="city" type="text"
+          placeholder="Enter city or town" required>
+      </div>
+
+      <h2 class="section-title">Account Security</h2>
+
+      <div class="field">
+        <label for="password">Create Password *</label>
+        <input id="password" name="password" type="password"
+          minlength="12" autocomplete="new-password"
+          placeholder="Create a strong password" required>
+        <p class="hint">Use at least 12 characters.</p>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input id="confirmPassword" name="confirmPassword"
+          type="password" minlength="12"
+          autocomplete="new-password"
+          placeholder="Enter your password again" required>
+      </div>
+
+      <div class="notice">
+        <strong>Email verification required.</strong>
+        After registration, SCHOOL X will send a verification email.
+        Your school workspace will become accessible after verification
+        and successful secure account setup.
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" id="terms" required>
+        <span>I confirm that I am authorized to register this institution
+          and agree to the SCHOOL X terms and privacy policy.</span>
+      </label>
+
+      <button type="submit">Create School Account</button>
+    </form>
+
+    <div class="login">
+      Already registered? <a href="login.html">Sign in</a>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> SCHOOL X. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    document.getElementById("registrationForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const confirmation =
+          document.getElementById("confirmPassword").value;
+
+        if (password !== confirmation) {
+          alert("Your passwords do not match.");
+          return;
+        }
+
+        alert("Registration interface ready. Secure Firebase registration will be connected in the next development stage.");
+      });
+  </script>
+
+</body>
+</html>
