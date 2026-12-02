@@ -6,27 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071a35">
   <meta name="description" content="SCHOOL X School Management Dashboard">
-  <title>School Dashboard | SCHOOL X</title>
+  <title>School Overview | SCHOOL X</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --navy: #071a35;
       --blue: #174ea6;
       --light-blue: #edf3ff;
       --background: #f3f6fb;
-      --white: #ffffff;
+      --white: #fff;
       --text: #17243a;
       --muted: #718096;
       --border: #e3e9f2;
       --green: #16834b;
       --red: #c62828;
-      --orange: #b66a08;
     }
 
     body {
@@ -36,31 +31,17 @@
       min-height: 100vh;
     }
 
-    button, a {
-      font-family: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .layout {
-      min-height: 100vh;
-      display: flex;
-    }
-
-    /* SIDEBAR */
+    .layout { min-height: 100vh; display: flex; }
 
     .sidebar {
       width: 255px;
       background: var(--navy);
       color: white;
-      min-height: 100vh;
       position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      inset: 0 auto 0 0;
       overflow-y: auto;
       z-index: 100;
       transition: transform .25s ease;
@@ -74,9 +55,7 @@
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
-    .brand span {
-      color: #66a4ff;
-    }
+    .brand span { color: #66a4ff; }
 
     .school-mini {
       padding: 19px 17px;
@@ -108,9 +87,7 @@
       letter-spacing: 1px;
     }
 
-    .nav-links {
-      padding: 0 10px 20px;
-    }
+    .nav-links { padding: 0 10px 20px; }
 
     .nav-links a {
       display: flex;
@@ -121,7 +98,6 @@
       border-radius: 8px;
       font-size: 13px;
       color: #d9e4f3;
-      transition: background .2s;
     }
 
     .nav-links a:hover,
@@ -130,13 +106,7 @@
       color: white;
     }
 
-    .nav-icon {
-      width: 23px;
-      text-align: center;
-      font-size: 17px;
-    }
-
-    /* MAIN CONTENT */
+    .nav-icon { width: 23px; text-align: center; font-size: 17px; }
 
     .main-area {
       width: calc(100% - 255px);
@@ -145,38 +115,24 @@
     }
 
     .topbar {
-      height: 72px;
+      min-height: 72px;
       background: white;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 30px;
+      padding: 12px 30px;
       gap: 15px;
     }
 
-    .topbar-left {
+    .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
       gap: 13px;
     }
 
-    .topbar h2 {
-      font-size: 17px;
-      color: var(--navy);
-    }
-
-    .topbar p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .topbar h2 { font-size: 17px; color: var(--navy); }
+    .topbar p { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
     .user-email {
       font-size: 12px;
@@ -224,23 +180,9 @@
       margin: auto;
     }
 
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .welcome h1 {
-      color: var(--navy);
-      font-size: 26px;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* SCHOOL PROFILE BANNER */
+    .welcome { margin-bottom: 25px; }
+    .welcome h1 { color: var(--navy); font-size: 26px; margin-bottom: 8px; }
+    .welcome p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 
     .school-banner {
       background: linear-gradient(115deg, #071a35, #174ea6);
@@ -292,11 +234,7 @@
       line-height: 1.6;
     }
 
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
+    .banner-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 
     .banner-button {
       display: inline-block;
@@ -315,8 +253,6 @@
       border: 1px solid rgba(255,255,255,.5);
     }
 
-    /* STATUS */
-
     .message {
       background: white;
       border: 1px solid var(--border);
@@ -329,15 +265,8 @@
       overflow-wrap: anywhere;
     }
 
-    .message.error {
-      color: var(--red);
-    }
-
-    .message.success {
-      color: var(--green);
-    }
-
-    /* SECTION HEADINGS */
+    .message.error { color: var(--red); }
+    .message.success { color: var(--green); }
 
     .section-title {
       display: flex;
@@ -347,41 +276,31 @@
       margin: 27px 0 15px;
     }
 
-    .section-title h2 {
-      font-size: 17px;
-      color: var(--navy);
-    }
+    .section-title h2 { font-size: 17px; color: var(--navy); }
+    .section-title p { color: var(--muted); font-size: 11px; margin-top: 5px; }
 
-    .section-title p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    /* STATISTICS */
-
-    .stats-grid {
+    .stats-grid, .modules-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 15px;
     }
 
-    .stat-card {
+    .stat-card, .module-card {
       background: white;
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 19px;
     }
 
-    .stat-icon {
-      width: 39px;
-      height: 39px;
+    .stat-icon, .module-icon {
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
       background: var(--light-blue);
       border-radius: 9px;
-      font-size: 19px;
-      margin-bottom: 15px;
+      font-size: 20px;
+      margin-bottom: 13px;
     }
 
     .stat-card small {
@@ -397,25 +316,9 @@
       font-size: 24px;
     }
 
-    .stat-note {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 7px;
-    }
-
-    /* MODULES */
-
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
+    .stat-note { color: var(--muted); font-size: 10px; margin-top: 7px; }
 
     .module-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 19px;
       min-height: 155px;
       display: flex;
       flex-direction: column;
@@ -428,45 +331,11 @@
       box-shadow: 0 7px 20px rgba(10,30,60,.07);
     }
 
-    .module-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--light-blue);
-      font-size: 21px;
-      margin-bottom: 13px;
-    }
+    .module-card h3 { font-size: 14px; color: var(--navy); margin-bottom: 7px; }
+    .module-card p { font-size: 11px; line-height: 1.5; color: var(--muted); flex: 1; }
+    .module-arrow { color: var(--blue); font-size: 12px; font-weight: bold; margin-top: 13px; }
 
-    .module-card h3 {
-      font-size: 14px;
-      color: var(--navy);
-      margin-bottom: 7px;
-    }
-
-    .module-card p {
-      font-size: 11px;
-      line-height: 1.5;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .module-arrow {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: bold;
-      margin-top: 13px;
-    }
-
-    /* QUICK ACTIONS */
-
-    .quick-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 15px;
-    }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
 
     .quick-actions a {
       background: white;
@@ -478,9 +347,7 @@
       font-weight: bold;
     }
 
-    .quick-actions a:hover {
-      border-color: var(--blue);
-    }
+    .quick-actions a:hover { border-color: var(--blue); }
 
     .setup-notice {
       border: 1px solid #f0d9a7;
@@ -494,6 +361,8 @@
       display: none;
     }
 
+    .setup-notice a { font-weight: bold; text-decoration: underline; }
+
     footer {
       text-align: center;
       padding: 25px;
@@ -501,119 +370,49 @@
       font-size: 11px;
     }
 
-    .loading-screen {
-      padding: 35px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+    .mobile-overlay {
+      display: none;
     }
 
-    /* MOBILE */
-
     @media (max-width: 1050px) {
-      .stats-grid,
-      .modules-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .school-banner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      .stats-grid, .modules-grid { grid-template-columns: repeat(2, 1fr); }
+      .school-banner { align-items: flex-start; flex-direction: column; }
     }
 
     @media (max-width: 700px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
 
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .main-area {
-        width: 100%;
-        margin-left: 0;
-      }
-
-      .menu-toggle {
+      .mobile-overlay.show {
         display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.4);
+        z-index: 90;
       }
 
-      .topbar {
-        padding: 0 15px;
-        height: 65px;
-      }
-
-      .topbar h2 {
-        font-size: 14px;
-      }
-
-      .user-email {
-        display: none;
-      }
-
-      .content {
-        padding: 23px 15px 40px;
-      }
-
-      .welcome h1 {
-        font-size: 22px;
-      }
-
-      .school-banner {
-        padding: 19px;
-      }
-
-      .school-identity h2 {
-        font-size: 16px;
-      }
-
-      .school-identity {
-        align-items: flex-start;
-      }
-
-      .school-logo {
-        width: 53px;
-        height: 53px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      .stat-card {
-        padding: 14px;
-      }
-
-      .stat-card strong {
-        font-size: 20px;
-      }
-
-      .modules-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      .module-card {
-        padding: 14px;
-        min-height: 165px;
-      }
-
-      .banner-actions {
-        width: 100%;
-      }
-
-      .banner-actions a {
-        flex: 1;
-      }
+      .main-area { width: 100%; margin-left: 0; }
+      .menu-toggle { display: block; }
+      .topbar { padding: 12px 15px; min-height: 65px; }
+      .topbar h2 { font-size: 14px; }
+      .user-email { display: none; }
+      .content { padding: 23px 15px 40px; }
+      .welcome h1 { font-size: 22px; }
+      .school-banner { padding: 19px; }
+      .school-identity h2 { font-size: 16px; }
+      .school-identity { align-items: flex-start; }
+      .school-logo { width: 53px; height: 53px; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 14px; }
+      .stat-card strong { font-size: 20px; }
+      .modules-grid { gap: 10px; }
+      .module-card { padding: 14px; min-height: 165px; }
+      .banner-actions { width: 100%; }
+      .banner-actions a { flex: 1; }
     }
 
     @media (max-width: 380px) {
-      .modules-grid {
-        grid-template-columns: 1fr;
-      }
+      .modules-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -622,10 +421,7 @@
 
 <div class="layout">
 
-  <!-- SIDEBAR -->
-
   <aside class="sidebar" id="sidebar">
-
     <div class="brand">SCHOOL <span>X</span></div>
 
     <div class="school-mini">
@@ -634,152 +430,128 @@
     </div>
 
     <div class="nav-label">Main Menu</div>
-
     <nav class="nav-links">
 
-      <a href="./school-dashboard.html" class="active">
-        <span class="nav-icon">⌂</span>
-        Overview
+      <a href="./school-dashboard.html" class="active" data-overview>
+        <span class="nav-icon">⌂</span> Overview
+      </a>
+
+      <a href="./school-profile.html" data-page>
+        <span class="nav-icon">🏢</span> School Profile & Branding
       </a>
 
       <a href="./students.html" data-page>
-        <span class="nav-icon">👨‍🎓</span>
-        Students
+        <span class="nav-icon">👨‍🎓</span> Students
       </a>
 
       <a href="./teachers.html" data-page>
-        <span class="nav-icon">👩‍🏫</span>
-        Teachers & Staff
+        <span class="nav-icon">👩‍🏫</span> Teachers & Staff
       </a>
 
       <a href="./classes.html" data-page>
-        <span class="nav-icon">🏫</span>
-        Classes & Subjects
+        <span class="nav-icon">🏫</span> Classes & Subjects
       </a>
 
       <a href="./attendance.html" data-page>
-        <span class="nav-icon">📋</span>
-        Attendance
+        <span class="nav-icon">📋</span> Attendance
       </a>
 
       <a href="./timetable.html" data-page>
-        <span class="nav-icon">🗓️</span>
-        Timetable
+        <span class="nav-icon">🗓️</span> Timetable
       </a>
 
       <a href="./admissions.html" data-page>
-        <span class="nav-icon">📝</span>
-        Admissions
+        <span class="nav-icon">📝</span> Admissions
       </a>
 
       <div class="nav-label">Academic</div>
 
       <a href="./examinations.html" data-page>
-        <span class="nav-icon">📝</span>
-        Examinations
+        <span class="nav-icon">📝</span> Examinations
       </a>
 
       <a href="./grading.html" data-page>
-        <span class="nav-icon">📊</span>
-        Grading System
+        <span class="nav-icon">📊</span> Grading System
       </a>
 
       <a href="./results.html" data-page>
-        <span class="nav-icon">📑</span>
-        Results & Report Cards
+        <span class="nav-icon">📑</span> Results & Report Cards
       </a>
 
       <a href="./promotion.html" data-page>
-        <span class="nav-icon">🎓</span>
-        Promotion & Graduation
+        <span class="nav-icon">🎓</span> Promotion & Graduation
       </a>
 
       <div class="nav-label">Finance</div>
 
       <a href="./fees.html" data-page>
-        <span class="nav-icon">💰</span>
-        School Fees
+        <span class="nav-icon">💰</span> School Fees
       </a>
 
       <a href="./payments.html" data-page>
-        <span class="nav-icon">💳</span>
-        Payments & Receipts
+        <span class="nav-icon">💳</span> Payments & Receipts
       </a>
 
       <a href="./expenses.html" data-page>
-        <span class="nav-icon">📉</span>
-        Expenses
+        <span class="nav-icon">📉</span> Expenses
       </a>
 
       <a href="./financial-reports.html" data-page>
-        <span class="nav-icon">📈</span>
-        Financial Reports
+        <span class="nav-icon">📈</span> Financial Reports
       </a>
 
       <div class="nav-label">Administration</div>
 
       <a href="./parents.html" data-page>
-        <span class="nav-icon">👪</span>
-        Parents & Guardians
+        <span class="nav-icon">👪</span> Parents & Guardians
       </a>
 
       <a href="./staff-attendance.html" data-page>
-        <span class="nav-icon">🕘</span>
-        Staff Attendance
+        <span class="nav-icon">🕘</span> Staff Attendance
       </a>
 
       <a href="./announcements.html" data-page>
-        <span class="nav-icon">📢</span>
-        Announcements
+        <span class="nav-icon">📢</span> Announcements
       </a>
 
       <a href="./library.html" data-page>
-        <span class="nav-icon">📚</span>
-        Library
+        <span class="nav-icon">📚</span> Library
       </a>
 
       <a href="./transport.html" data-page>
-        <span class="nav-icon">🚌</span>
-        Transport
+        <span class="nav-icon">🚌</span> Transport
       </a>
 
       <a href="./inventory.html" data-page>
-        <span class="nav-icon">📦</span>
-        Inventory
+        <span class="nav-icon">📦</span> Inventory
       </a>
 
       <div class="nav-label">School Settings</div>
 
-      <a href="./school-setup.html">
-        <span class="nav-icon">⚙️</span>
-        School Setup
+      <a href="./school-setup.html" data-page>
+        <span class="nav-icon">⚙️</span> School Setup
       </a>
 
       <a href="./school-settings.html" data-page>
-        <span class="nav-icon">🛠️</span>
-        School Settings
+        <span class="nav-icon">🛠️</span> School Settings
       </a>
 
       <a href="./school-reports.html" data-page>
-        <span class="nav-icon">📄</span>
-        School Reports
+        <span class="nav-icon">📄</span> School Reports
       </a>
 
-      <a href="./dashboard.html">
-        <span class="nav-icon">↩</span>
-        My Workspaces
+      <a href="./dashboard.html" data-workspaces>
+        <span class="nav-icon">↩</span> My Workspaces
       </a>
 
     </nav>
-
   </aside>
 
-  <!-- MAIN AREA -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
 
   <div class="main-area">
 
     <header class="topbar">
-
       <div class="topbar-left">
         <button class="menu-toggle" id="menuToggle"
           aria-label="Open navigation">☰</button>
@@ -791,17 +563,10 @@
       </div>
 
       <div class="topbar-right">
-        <span class="user-email" id="userEmail">
-          Checking account...
-        </span>
-
+        <span class="user-email" id="userEmail">Checking account...</span>
         <div class="avatar" id="avatar">U</div>
-
-        <button class="logout" id="logoutButton">
-          Sign out
-        </button>
+        <button class="logout" id="logoutButton">Sign out</button>
       </div>
-
     </header>
 
     <main class="content">
@@ -810,7 +575,7 @@
         <h1>School Overview</h1>
         <p>
           Welcome to your school's management centre.
-          Manage your academic, administrative and financial activities.
+          Manage academic, administrative and financial activities.
         </p>
       </section>
 
@@ -822,57 +587,38 @@
         Your school profile has not been completed.
         Please complete your school information before continuing.
         <br>
-        <a href="./school-setup.html"
-          style="font-weight:bold;text-decoration:underline;">
+        <a href="./school-setup.html" data-page>
           Complete School Setup →
         </a>
       </div>
 
-      <!-- SCHOOL BANNER -->
-
       <section class="school-banner">
-
         <div class="school-identity">
-
-          <div class="school-logo" id="schoolLogo">
-            🏫
-          </div>
-
+          <div class="school-logo" id="schoolLogo">🏫</div>
           <div>
             <h2 id="schoolName">Loading school...</h2>
-            <p id="schoolDetails">
-              Loading school details...
-            </p>
+            <p id="schoolDetails">Loading school details...</p>
           </div>
-
         </div>
 
         <div class="banner-actions">
-
-          <a class="banner-button" href="./school-setup.html">
-            ⚙ School Setup
+          <a class="banner-button" href="./school-profile.html" data-page>
+            🏢 School Profile
           </a>
-
-          <a class="banner-button outline"
-            href="./dashboard.html">
+          <a class="banner-button outline" href="./dashboard.html" data-workspaces>
             My Workspaces
           </a>
-
         </div>
-
       </section>
-
-      <!-- STATISTICS -->
 
       <div class="section-title">
         <div>
           <h2>School Statistics</h2>
-          <p>Live figures will appear as the management modules are connected.</p>
+          <p>Live figures will appear when the management modules are connected.</p>
         </div>
       </div>
 
       <section class="stats-grid">
-
         <div class="stat-card">
           <div class="stat-icon">👨‍🎓</div>
           <small>Total Students</small>
@@ -900,10 +646,7 @@
           <strong id="feeCount">—</strong>
           <div class="stat-note">Financial records</div>
         </div>
-
       </section>
-
-      <!-- QUICK ACTIONS -->
 
       <div class="section-title">
         <div>
@@ -913,39 +656,28 @@
       </div>
 
       <div class="quick-actions">
-
-        <a href="./students.html" data-page>
-          + Register Student
-        </a>
-
-        <a href="./teachers.html" data-page>
-          + Add Teacher
-        </a>
-
-        <a href="./classes.html" data-page>
-          + Create Class
-        </a>
-
-        <a href="./fees.html" data-page>
-          + Configure Fees
-        </a>
-
-        <a href="./examinations.html" data-page>
-          + Create Examination
-        </a>
-
+        <a href="./students.html" data-page>+ Register Student</a>
+        <a href="./teachers.html" data-page>+ Add Teacher</a>
+        <a href="./classes.html" data-page>+ Create Class</a>
+        <a href="./fees.html" data-page>+ Configure Fees</a>
+        <a href="./examinations.html" data-page>+ Create Examination</a>
       </div>
-
-      <!-- MODULES -->
 
       <div class="section-title">
         <div>
           <h2>School Management Modules</h2>
-          <p>Access all the tools your institution needs.</p>
+          <p>Access the tools your institution needs.</p>
         </div>
       </div>
 
       <section class="modules-grid">
+
+        <a class="module-card" href="./school-profile.html" data-page>
+          <div class="module-icon">🏢</div>
+          <h3>School Profile & Branding</h3>
+          <p>Manage your school identity, logo, motto and official information.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
 
         <a class="module-card" href="./students.html" data-page>
           <div class="module-icon">👨‍🎓</div>
@@ -957,7 +689,7 @@
         <a class="module-card" href="./teachers.html" data-page>
           <div class="module-icon">👩‍🏫</div>
           <h3>Teachers & Staff</h3>
-          <p>Manage teachers, staff profiles, roles and assignments.</p>
+          <p>Manage staff profiles, roles and assignments.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -975,10 +707,24 @@
           <span class="module-arrow">Open module →</span>
         </a>
 
+        <a class="module-card" href="./timetable.html" data-page>
+          <div class="module-icon">🗓️</div>
+          <h3>Timetable</h3>
+          <p>Prepare class timetables and teaching schedules.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
+        <a class="module-card" href="./admissions.html" data-page>
+          <div class="module-icon">📝</div>
+          <h3>Admissions</h3>
+          <p>Manage applications and new student enrolment.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
         <a class="module-card" href="./examinations.html" data-page>
           <div class="module-icon">📝</div>
           <h3>Examinations</h3>
-          <p>Configure examinations and enter assessment scores.</p>
+          <p>Configure examinations and assessment scores.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -996,10 +742,17 @@
           <span class="module-arrow">Open module →</span>
         </a>
 
+        <a class="module-card" href="./promotion.html" data-page>
+          <div class="module-icon">🎓</div>
+          <h3>Promotion & Graduation</h3>
+          <p>Manage student promotion and graduation records.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
         <a class="module-card" href="./fees.html" data-page>
           <div class="module-icon">💰</div>
           <h3>Fees Management</h3>
-          <p>Configure fees, student charges and payment schedules.</p>
+          <p>Configure fees, charges and payment schedules.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -1010,17 +763,17 @@
           <span class="module-arrow">Open module →</span>
         </a>
 
-        <a class="module-card" href="./admissions.html" data-page>
-          <div class="module-icon">📝</div>
-          <h3>Admissions</h3>
-          <p>Manage applications and new student enrolment.</p>
+        <a class="module-card" href="./expenses.html" data-page>
+          <div class="module-icon">📉</div>
+          <h3>Expenses</h3>
+          <p>Record and monitor school expenditure.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
-        <a class="module-card" href="./timetable.html" data-page>
-          <div class="module-icon">🗓️</div>
-          <h3>Timetable</h3>
-          <p>Prepare class timetables and teaching schedules.</p>
+        <a class="module-card" href="./financial-reports.html" data-page>
+          <div class="module-icon">📈</div>
+          <h3>Financial Reports</h3>
+          <p>Review income, expenses and outstanding balances.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -1028,6 +781,13 @@
           <div class="module-icon">👪</div>
           <h3>Parents & Guardians</h3>
           <p>Manage parent profiles and student relationships.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
+        <a class="module-card" href="./staff-attendance.html" data-page>
+          <div class="module-icon">🕘</div>
+          <h3>Staff Attendance</h3>
+          <p>Monitor staff attendance and working records.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -1048,14 +808,28 @@
         <a class="module-card" href="./transport.html" data-page>
           <div class="module-icon">🚌</div>
           <h3>Transport</h3>
-          <p>Manage school vehicles, routes and transport assignments.</p>
+          <p>Manage vehicles, routes and transport assignments.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
+        <a class="module-card" href="./inventory.html" data-page>
+          <div class="module-icon">📦</div>
+          <h3>Inventory</h3>
+          <p>Manage school equipment and supplies.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
         <a class="module-card" href="./school-reports.html" data-page>
-          <div class="module-icon">📈</div>
+          <div class="module-icon">📄</div>
           <h3>School Reports</h3>
-          <p>View academic, administrative and school performance reports.</p>
+          <p>View academic, administrative and performance reports.</p>
+          <span class="module-arrow">Open module →</span>
+        </a>
+
+        <a class="module-card" href="./school-settings.html" data-page>
+          <div class="module-icon">⚙️</div>
+          <h3>School Settings</h3>
+          <p>Manage school preferences and configuration.</p>
           <span class="module-arrow">Open module →</span>
         </a>
 
@@ -1066,9 +840,7 @@
       </footer>
 
     </main>
-
   </div>
-
 </div>
 
 <script type="module">
@@ -1085,23 +857,14 @@
   const SCHOOL_ID_KEY = "schoolXSelectedSchoolId";
   const SCHOOL_NAME_KEY = "schoolXSelectedSchoolName";
 
-  const statusMessage =
-    document.getElementById("statusMessage");
-
-  const setupNotice =
-    document.getElementById("setupNotice");
-
-  const logoutButton =
-    document.getElementById("logoutButton");
-
-  const menuToggle =
-    document.getElementById("menuToggle");
-
-  const sidebar =
-    document.getElementById("sidebar");
+  const statusMessage = document.getElementById("statusMessage");
+  const setupNotice = document.getElementById("setupNotice");
+  const logoutButton = document.getElementById("logoutButton");
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  const mobileOverlay = document.getElementById("mobileOverlay");
 
   let currentUser = null;
-  let schoolData = null;
 
   function setStatus(message, type = "") {
     statusMessage.textContent = message;
@@ -1109,17 +872,13 @@
   }
 
   function institutionLabel(type) {
-
     const labels = {
       nursery_primary_secondary:
         "Nursery, Primary and Secondary School",
-
       higher_education:
         "Higher Education Institution",
-
       vocational_training:
         "Vocational Training Institution",
-
       other:
         "Educational Institution"
     };
@@ -1129,101 +888,68 @@
 
   function getSelectedSchoolId() {
     const params = new URLSearchParams(window.location.search);
-
     const querySchoolId = params.get("schoolId");
-
-    const savedSchoolId =
-      sessionStorage.getItem(SCHOOL_ID_KEY);
+    const savedSchoolId = sessionStorage.getItem(SCHOOL_ID_KEY);
 
     if (querySchoolId) {
       sessionStorage.setItem(SCHOOL_ID_KEY, querySchoolId);
     }
 
+    const querySchoolName = params.get("schoolName");
+
+    if (querySchoolName) {
+      sessionStorage.setItem(SCHOOL_NAME_KEY, querySchoolName);
+    }
+
     return querySchoolId || savedSchoolId;
   }
 
-  function preserveSchoolContext() {
-
+  function addSchoolContext(link) {
     const schoolId = sessionStorage.getItem(SCHOOL_ID_KEY);
     const schoolName = sessionStorage.getItem(SCHOOL_NAME_KEY);
 
     if (!schoolId) return;
 
-    // All module links carry the school ID.
-    document.querySelectorAll("a[data-page]").forEach(link => {
+    const destination = new URL(
+      link.getAttribute("href"),
+      window.location.href
+    );
 
-      const destination = new URL(
-        link.getAttribute("href"),
-        window.location.href
-      );
+    destination.searchParams.set("schoolId", schoolId);
 
-      destination.searchParams.set("schoolId", schoolId);
+    if (schoolName) {
+      destination.searchParams.set("schoolName", schoolName);
+    }
 
-      if (schoolName) {
-        destination.searchParams.set("schoolName", schoolName);
-      }
+    link.href = destination.pathname.split("/").pop() +
+      destination.search;
+  }
 
-      link.href =
-        destination.pathname.split("/").pop() +
-        destination.search;
-    });
-
-    // School Setup also receives the selected school ID.
-    document.querySelectorAll(
-      'a[href="./school-setup.html"]'
-    ).forEach(link => {
-
-      const destination = new URL(
-        "./school-setup.html",
-        window.location.href
-      );
-
-      destination.searchParams.set("schoolId", schoolId);
-
-      link.href =
-        destination.pathname.split("/").pop() +
-        destination.search;
-    });
-
-    // Main workspace dashboard link.
-    document.querySelectorAll(
-      'a[href="./dashboard.html"]'
-    ).forEach(link => {
-
-      link.href = "./dashboard.html";
-    });
+  function preserveSchoolContext() {
+    document.querySelectorAll("a[data-page]").forEach(addSchoolContext);
   }
 
   function showSchoolLogo(profile) {
+    const container = document.getElementById("schoolLogo");
+    const logoUrl = profile.logoUrl || profile.schoolLogo || "";
 
-    const logoContainer =
-      document.getElementById("schoolLogo");
-
-    const logoUrl =
-      profile.logoUrl ||
-      profile.schoolLogo ||
-      "";
-
-    if (logoUrl) {
-
-      const image = document.createElement("img");
-
-      image.src = logoUrl;
-      image.alt = "School logo";
-
-      image.onerror = () => {
-        logoContainer.textContent = "🏫";
-      };
-
-      logoContainer.replaceChildren(image);
-
-    } else {
-      logoContainer.textContent = "🏫";
+    if (!logoUrl) {
+      container.textContent = "🏫";
+      return;
     }
+
+    const image = document.createElement("img");
+    image.src = logoUrl;
+    image.alt = "School logo";
+
+    image.onerror = () => {
+      container.textContent = "🏫";
+    };
+
+    container.replaceChildren(image);
   }
 
   function displaySchool(setup) {
-
     const profile = setup.profile || {};
 
     const schoolName =
@@ -1235,11 +961,8 @@
     sessionStorage.setItem(SCHOOL_ID_KEY, setup.schoolId);
     sessionStorage.setItem(SCHOOL_NAME_KEY, schoolName);
 
-    document.getElementById("schoolName").textContent =
-      schoolName;
-
-    document.getElementById("sidebarSchoolName").textContent =
-      schoolName;
+    document.getElementById("schoolName").textContent = schoolName;
+    document.getElementById("sidebarSchoolName").textContent = schoolName;
 
     const location = [
       profile.city,
@@ -1262,34 +985,27 @@
       setup.setupCompleted === true ||
       profile.setupCompleted === true;
 
-    if (!completed) {
-      setupNotice.style.display = "block";
+    setupNotice.style.display = completed ? "none" : "block";
 
-      setStatus(
-        "Your school workspace is connected. Please complete School Setup.",
-        "error"
-      );
-
-    } else {
-      setupNotice.style.display = "none";
-
+    if (completed) {
       setStatus(
         "Your school workspace is connected successfully.",
         "success"
       );
+    } else {
+      setStatus(
+        "Your school workspace is connected. Please complete School Setup.",
+        "error"
+      );
     }
-
-    schoolData = setup;
 
     preserveSchoolContext();
   }
 
   async function loadSchool(user) {
-
     const schoolId = getSelectedSchoolId();
 
     if (!schoolId) {
-
       setStatus(
         "No school workspace is selected. Return to My Workspaces and select a school.",
         "error"
@@ -1303,14 +1019,14 @@
       link.style.fontWeight = "bold";
       link.style.color = "#174ea6";
 
-      statusMessage.appendChild(document.createElement("br"));
-      statusMessage.appendChild(link);
-
+      statusMessage.append(
+        document.createElement("br"),
+        link
+      );
       return;
     }
 
     try {
-
       setStatus("Loading your school's information...");
 
       const token = await user.getIdToken(true);
@@ -1330,15 +1046,13 @@
 
       if (!response.ok || !data.success || !data.setup) {
         throw new Error(
-          data.error ||
-          "Unable to retrieve your school information."
+          data.error || "Unable to retrieve your school information."
         );
       }
 
       displaySchool(data.setup);
 
     } catch (error) {
-
       console.error("School dashboard error:", error);
 
       setStatus(
@@ -1348,10 +1062,7 @@
     }
   }
 
-  // AUTHENTICATION
-
   onAuthStateChanged(auth, async user => {
-
     if (!user) {
       window.location.replace("./login.html");
       return;
@@ -1373,36 +1084,30 @@
     await loadSchool(user);
   });
 
-  // MOBILE SIDEBAR
+  function closeSidebar() {
+    sidebar.classList.remove("open");
+    mobileOverlay.classList.remove("show");
+  }
 
   menuToggle.addEventListener("click", () => {
     sidebar.classList.toggle("open");
+    mobileOverlay.classList.toggle("show");
   });
+
+  mobileOverlay.addEventListener("click", closeSidebar);
 
   document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      sidebar.classList.remove("open");
-    });
+    link.addEventListener("click", closeSidebar);
   });
 
-  // SIGN OUT
-
   logoutButton.addEventListener("click", async () => {
-
     logoutButton.disabled = true;
 
     try {
-
       await signOut(auth);
-
-      // Keep the selected school in this browser session.
-      // The user can select it again after signing in.
       window.location.replace("./login.html");
-
     } catch (error) {
-
       alert("Unable to sign out: " + error.message);
-
       logoutButton.disabled = false;
     }
   });
