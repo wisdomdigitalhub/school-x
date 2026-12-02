@@ -139,8 +139,6 @@
     .setup-button {
       background: var(--blue);
       color: white;
-      margin-top: 18px;
-      display: inline-block;
     }
 
     button:disabled {
@@ -262,7 +260,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 5px;
+      margin-top: 18px;
     }
 
     .selected-actions a {
@@ -366,10 +364,19 @@
 
     <p style="margin-top:10px">
       Your workspace has been selected. Continue by completing
-      your school's profile and academic information.
+      your school's profile and academic information, or open
+      the full school management dashboard.
     </p>
 
     <div class="selected-actions">
+
+      <a
+        class="link-button primary"
+        id="openSchoolDashboard"
+        href="./school-dashboard.html"
+      >
+        🏫 Open School Dashboard
+      </a>
 
       <a
         class="link-button setup-button"
@@ -413,8 +420,12 @@
   const avatar = document.getElementById("avatar");
   const logoutButton = document.getElementById("logoutButton");
   const selectedPanel = document.getElementById("selectedPanel");
+
   const setupSchoolButton =
     document.getElementById("setupSchoolButton");
+
+  const openSchoolDashboard =
+    document.getElementById("openSchoolDashboard");
 
   let currentUser = null;
   let loadingSchools = false;
@@ -487,8 +498,15 @@
       "Your selected workspace · " +
       institutionLabel(school.institutionType);
 
-    // Make sure the setup link carries the selected workspace.
-    setupSchoolButton.href = "./school-setup.html";
+    const schoolId = encodeURIComponent(school.schoolId);
+
+    // Open the management dashboard for this exact school.
+    openSchoolDashboard.href =
+      "./school-dashboard.html?schoolId=" + schoolId;
+
+    // Open setup for this exact school.
+    setupSchoolButton.href =
+      "./school-setup.html?schoolId=" + schoolId;
 
     selectedPanel.style.display = "block";
   }
