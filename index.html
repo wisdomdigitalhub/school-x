@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264a">
+  <meta name="description" content="SCHOOL X — Smarter Schools. Simpler Management. Better Education.">
+  <title>SCHOOL X | School Management Platform</title>
+  <style>
+    :root {
+      --navy: #10264a;
+      --blue: #2459a6;
+      --light: #f4f7fc;
+      --text: #17243a;
+      --muted: #65738a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 76px;
+      padding: 16px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: var(--blue); }
+
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-button, .primary-button {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 95px 7%;
+      background: linear-gradient(120deg, #f4f7fc, #e8f0fc);
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(38px, 5vw, 61px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 18px 55px #10264a16;
+      border: 1px solid #e9eef7;
+    }
+
+    .hero-card h3 { color: var(--navy); margin-bottom: 18px; }
+
+    .feature-line {
+      padding: 14px 0;
+      border-bottom: 1px solid #edf0f5;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #40516a;
+    }
+
+    .feature-line:last-child { border: none; }
+    .check { color: #16845b; font-weight: bold; }
+
+    section { padding: 75px 7%; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      border: 1px solid #e8edf5;
+      padding: 25px;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .feature-icon { font-size: 27px; margin-bottom: 13px; }
+    .feature-card h3 { color: var(--navy); margin-bottom: 9px; }
+    .feature-card p { color: var(--muted); font-size: 14px; }
+
+    .audience { background: var(--light); }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 65px 7%;
+    }
+
+    .cta h2 { font-size: 34px; margin-bottom: 12px; }
+    .cta p { color: #d3deef; margin-bottom: 25px; }
+    .cta a {
+      display: inline-block;
+      background: white;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 7px;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 28px 7%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width: 800px) {
+      header { padding: 15px 5%; }
+      nav { gap: 12px; }
+      nav a:not(.nav-button) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 65px 6%; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
+      .section-heading h2, .cta h2 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">SCHOOL <span>X</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#institutions">Institutions</a>
+      <a href="#about">About</a>
+      <a class="nav-button" href="register.html">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">The Future of School Administration</div>
+        <h1>Run Your Institution With Confidence.</h1>
+        <p>
+          SCHOOL X brings school administration, academic management,
+          student records and institutional operations together in one
+          secure digital platform.
+        </p>
+        <a class="primary-button" href="register.html">Get Started</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>One Platform. Better Management.</h3>
+        <div class="feature-line"><span class="check">✓</span> Student and staff management</div>
+        <div class="feature-line"><span class="check">✓</span> Academic and examination records</div>
+        <div class="feature-line"><span class="check">✓</span> School fees and financial records</div>
+        <div class="feature-line"><span class="check">✓</span> Parent and student portals</div>
+        <div class="feature-line"><span class="check">✓</span> Reports and institutional insights</div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="section-heading">
+        <h2>Everything Your Institution Needs</h2>
+        <p>A connected management experience designed to simplify daily operations and support better educational outcomes.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3>Student Management</h3>
+          <p>Organize student profiles, admissions, records and academic histories.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Academic Management</h3>
+          <p>Manage classes, departments, courses, sessions and academic structures.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Results and Reports</h3>
+          <p>Support examinations, grading, report cards, GPA and transcripts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>School Finance</h3>
+          <p>Organize school fees, invoices, receipts and financial records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍👩‍👧</div>
+          <h3>Parent and Student Portals</h3>
+          <p>Give families secure access to relevant school information.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure Administration</h3>
+          <p>Organize access with roles and permissions for institutional teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience" id="institutions">
+      <div class="section-heading">
+        <h2>Designed for Different Institutions</h2>
+        <p>Flexible academic management for institutions with different structures and needs.</p>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Primary and Secondary Schools</h3>
+          <p>Manage classes, arms, terms, continuous assessments, examinations and report cards.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Colleges and Polytechnics</h3>
+          <p>Manage departments, programmes, courses, semesters and academic records.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Universities</h3>
+          <p>Support faculties, departments, credit units, GPA, CGPA and transcripts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <h2>Smarter Schools. Simpler Management. Better Education.</h2>
+        <p>
+          SCHOOL X is being developed to help educational institutions
+          manage their operations through a unified, accessible and
+          modern digital experience.
+        </p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h2>Ready for a Better Way to Manage Your Institution?</h2>
+      <p>Discover a smarter approach to school management.</p>
+      <a href="register.html">Get Started With SCHOOL X</a>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> SCHOOL X. All rights reserved.
+    <br>Smarter Schools. Simpler Management. Better Education.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
