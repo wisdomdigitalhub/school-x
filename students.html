@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <meta name="description" content="SCHOOL X Student Management">
+  <title>Student Management | SCHOOL X</title>
+  <style>
+    :root{--navy:#071a35;--blue:#2563eb;--light:#f4f7fb;--white:#fff;--text:#17243a;--muted:#718096;--border:#e3e9f1;--green:#16834a;--red:#dc3545;--shadow:0 8px 25px rgba(15,35,65,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    button,input,select,textarea{font:inherit}.sidebar{width:255px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;padding:22px 15px;transition:transform .25s}
+    .brand{padding:5px 10px 23px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:20px}.brand h2{margin:0;font-size:23px;letter-spacing:1px}.brand p{color:#b7c6dc;font-size:11px;margin:6px 0 0}
+    .nav-label{font-size:10px;color:#91a5c0;letter-spacing:1.5px;padding:12px 10px 8px;text-transform:uppercase}
+    .nav-link{display:block;text-decoration:none;color:#dce6f4;padding:11px 12px;border-radius:8px;font-size:13px;margin:3px 0}.nav-link:hover,.nav-link.active{background:#193b67;color:white}
+    .main{margin-left:255px;min-height:100vh}.topbar{background:white;height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+    .top-left{display:flex;align-items:center;gap:13px}.menu-btn{display:none;border:0;background:#edf2f8;padding:9px 12px;border-radius:7px;cursor:pointer}.topbar small{color:var(--muted)}.school-name{font-size:14px;font-weight:bold}
+    .content{padding:28px;max-width:1500px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+    h1{margin:0 0 7px;font-size:26px}.subtitle{color:var(--muted);font-size:13px;margin:0}.btn{border:0;padding:11px 17px;border-radius:8px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:13px}.btn:hover{opacity:.9}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn-secondary{background:#e9eef5;color:#24364e}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:23px}
+    .stat-card,.panel{background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}.stat-card{padding:19px}.stat-card p{color:var(--muted);font-size:12px;margin:0 0 12px}.stat-card h2{font-size:27px;margin:0}
+    .panel{padding:22px;margin-bottom:22px}.panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:19px}.panel-heading h2{font-size:17px;margin:0}
+    .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}.search{flex:1;min-width:200px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #d9e1eb;border-radius:7px;outline:none;background:white;color:var(--text);font-size:13px}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.09)}
+    label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field.full,.section-title{grid-column:1/-1}
+    .section-title{font-size:13px;font-weight:bold;padding-bottom:9px;border-bottom:1px solid var(--border);margin-top:7px}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:14px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
+    th{background:#f7f9fc;color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:.6px}td{color:#34445a}.student-name{font-weight:bold;color:#142b49}
+    .table-action{border:0;background:#edf3ff;color:var(--blue);border-radius:6px;padding:7px 10px;cursor:pointer;font-size:11px;font-weight:bold}
+    .empty{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}.notice{display:none;padding:13px 15px;border-radius:8px;font-size:13px;margin-bottom:18px}
+    .notice.success{display:block;background:#e9f8ef;color:#176b3c}.notice.error{display:block;background:#fff0f0;color:#a52632}.notice.info{display:block;background:#eaf2ff;color:#1d4d91}
+    .hidden{display:none!important}.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.detail-item{background:#f7f9fc;padding:13px;border-radius:8px}
+    .detail-item small{color:var(--muted);display:block;margin-bottom:6px}.detail-item strong{font-size:13px;overflow-wrap:anywhere}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}.overlay.show{display:block}.footer{color:#8794a6;text-align:center;font-size:11px;padding:20px}
+    @media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:block}.content{padding:20px}}
+    @media(max-width:600px){.topbar{padding:0 15px}.content{padding:16px}.stats{grid-template-columns:1fr;gap:10px}.form-grid,.details-grid{grid-template-columns:1fr}.field.full,.section-title{grid-column:auto}.panel{padding:16px}h1{font-size:22px}}
+  </style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><h2>SCHOOL X</h2><p>SMARTER SCHOOL MANAGEMENT</p></div>
+  <div class="nav-label">Workspace</div>
+  <a class="nav-link" data-page="school-dashboard.html">▦ School Overview</a>
+  <a class="nav-link active" data-page="students.html">♙ Students</a>
+  <a class="nav-link" data-page="teachers.html">♙ Teachers</a>
+  <a class="nav-link" data-page="classes.html">▤ Classes</a>
+  <a class="nav-link" data-page="attendance.html">✓ Attendance</a>
+  <a class="nav-link" data-page="timetable.html">◷ Timetable</a>
+  <a class="nav-link" data-page="admissions.html">＋ Admissions</a>
+  <div class="nav-label">Academics</div>
+  <a class="nav-link" data-page="examinations.html">Examinations</a>
+  <a class="nav-link" data-page="grading.html">Grading System</a>
+  <a class="nav-link" data-page="results.html">Student Results</a>
+  <a class="nav-link" data-page="promotion.html">Student Promotion</a>
+  <div class="nav-label">Finance</div>
+  <a class="nav-link" data-page="fees.html">School Fees</a>
+  <a class="nav-link" data-page="payments.html">Payments</a>
+  <a class="nav-link" data-page="expenses.html">Expenses</a>
+  <a class="nav-link" data-page="financial-reports.html">Financial Reports</a>
+  <div class="nav-label">Administration</div>
+  <a class="nav-link" data-page="parents.html">Parents &amp; Guardians</a>
+  <a class="nav-link" data-page="staff-attendance.html">Staff Attendance</a>
+  <a class="nav-link" data-page="announcements.html">Announcements</a>
+  <a class="nav-link" data-page="library.html">Library</a>
+  <a class="nav-link" data-page="transport.html">Transport</a>
+  <a class="nav-link" data-page="inventory.html">Inventory</a>
+  <a class="nav-link" data-page="school-setup.html">School Profile</a>
+  <a class="nav-link" data-page="school-settings.html">Settings</a>
+  <a class="nav-link" data-page="school-reports.html">School Reports</a>
+  <div class="nav-label">Account</div>
+  <a class="nav-link" data-page="dashboard.html">My Workspaces</a>
+  <a class="nav-link" href="#" id="logoutBtn">Sign Out</a>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div><div class="school-name" id="topSchoolName">SCHOOL X Workspace</div><small>Student Management</small></div>
+    </div>
+    <small id="userEmail">Checking account...</small>
+  </header>
+
+  <div class="content">
+    <div id="notice" class="notice" role="status"></div>
+    <section class="page-heading">
+      <div><h1>Student Management</h1><p class="subtitle">Register, organize and manage your school's student records.</p></div>
+      <button class="btn" id="showFormBtn">＋ Register Student</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><p>Total Students</p><h2 id="totalStudents">0</h2></div>
+      <div class="stat-card"><p>Male Students</p><h2 id="maleStudents">0</h2></div>
+      <div class="stat-card"><p>Female Students</p><h2 id="femaleStudents">0</h2></div>
+    </section>
+
+    <section class="panel hidden" id="registrationPanel">
+      <div class="panel-heading"><h2>Register New Student</h2><button class="btn btn-secondary" id="closeFormBtn">Close</button></div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="section-title">Student Information</div>
+          <div class="field"><label for="firstName">First Name *</label><input id="firstName" name="firstName" required maxlength="60"></div>
+          <div class="field"><label for="middleName">Middle Name</label><input id="middleName" name="middleName" maxlength="60"></div>
+          <div class="field"><label for="lastName">Last Name *</label><input id="lastName" name="lastName" required maxlength="60"></div>
+          <div class="field"><label for="gender">Gender *</label><select id="gender" name="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+          <div class="field"><label for="dateOfBirth">Date of Birth *</label><input type="date" id="dateOfBirth" name="dateOfBirth" required></div>
+          <div class="field"><label for="admissionDate">Admission Date *</label><input type="date" id="admissionDate" name="admissionDate" required></div>
+          <div class="section-title">Academic Placement</div>
+          <div class="field"><label for="className">Class Name *</label><input id="className" name="className" placeholder="e.g. JSS 1, Primary 4" required></div>
+          <div class="field"><label for="classId">Class ID (Optional)</label><input id="classId" name="classId" placeholder="Enter class ID if available"></div>
+          <div class="field"><label for="section">Section / Arm</label><input id="section" name="section" placeholder="e.g. A, Blue, Science"></div>
+          <div class="section-title">Parent / Guardian Information</div>
+          <div class="field"><label for="guardianName">Guardian's Full Name *</label><input id="guardianName" name="guardianName" required maxlength="120"></div>
+          <div class="field"><label for="guardianPhone">Guardian's Phone Number *</label><input id="guardianPhone" name="guardianPhone" type="tel" required maxlength="25"></div>
+          <div class="field"><label for="guardianEmail">Guardian's Email</label><input id="guardianEmail" name="guardianEmail" type="email"></div>
+          <div class="field full"><label for="address">Residential Address</label><textarea id="address" name="address" rows="3" maxlength="500"></textarea></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button><button type="submit" class="btn" id="saveStudentBtn">Save Student</button></div>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="detailsPanel">
+      <div class="panel-heading"><h2>Student Details</h2><button class="btn btn-secondary" id="closeDetailsBtn">Close</button></div>
+      <div id="studentDetails" class="details-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><h2>Student Records</h2><button class="btn btn-secondary" id="refreshBtn">↻ Refresh</button></div>
+      <div class="toolbar"><input class="search" type="search" id="searchInput" placeholder="Search by student name, admission number or class..."></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Admission Number</th><th>Student Name</th><th>Gender</th><th>Class</th><th>Guardian</th><th>Phone</th><th>Action</th></tr></thead>
+          <tbody id="studentsTable"><tr><td colspan="7" class="empty">Loading student records...</td></tr></tbody>
+        </table>
+      </div>
+      <div id="recordCount" class="subtitle" style="margin-top:15px">Loading records...</div>
+    </section>
+    <div class="footer">SCHOOL X · Smarter Schools. Simpler Management. Better Education.</div>
+  </div>
+</main>
+
+<script type="module">
+  import { auth, onAuthStateChanged, signOut } from "./assets/js/firebase.js";
+
+  const API_BASE = "https://school-x-api.wisdomebubedaniel.workers.dev";
+  const SCHOOL_ID_KEY = "schoolXSelectedSchoolId";
+  const SCHOOL_NAME_KEY = "schoolXSelectedSchoolName";
+  const params = new URLSearchParams(window.location.search);
+
+  let schoolId = params.get("schoolId") || sessionStorage.getItem(SCHOOL_ID_KEY);
+  let schoolName = sessionStorage.getItem(SCHOOL_NAME_KEY) || "SCHOOL X Workspace";
+  let currentUser = null;
+  let students = [];
+  let loading = false;
+
+  const $ = id => document.getElementById(id);
+
+  function showNotice(message, type = "info") {
+    const notice = $("notice");
+    notice.textContent = message;
+    notice.className = "notice " + type;
+    notice.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function hideNotice() { $("notice").className="notice"; $("notice").textContent=""; }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[char]);
+  }
+  function fullName(student) {
+    return [student.firstName,student.middleName,student.lastName].filter(Boolean).join(" ");
+  }
+
+  function setSchoolContext() {
+    if (!schoolId) {
+      showNotice("No school has been selected. Return to My Workspaces and select a school first.","error");
+      $("studentsTable").innerHTML='<tr><td colspan="7" class="empty">No school selected.</td></tr>';
+      return false;
+    }
+    sessionStorage.setItem(SCHOOL_ID_KEY,schoolId);
+    sessionStorage.setItem(SCHOOL_NAME_KEY,schoolName);
+    $("topSchoolName").textContent=schoolName;
+    return true;
+  }
+
+  async function apiRequest(path, options = {}) {
+    if (!currentUser) throw new Error("Your login session has expired.");
+    const token = await currentUser.getIdToken();
+    const headers = {"Authorization":"Bearer "+token};
+    if (options.body !== undefined) headers["Content-Type"]="application/json";
+
+    const response = await fetch(API_BASE+path,{
+      ...options,
+      headers:{...headers,...(options.headers||{})}
+    });
+    let result;
+    try { result=await response.json(); }
+    catch { throw new Error("The server returned an invalid response."); }
+
+    if (!response.ok || result.success===false) {
+      throw new Error(result.message||result.error||"The request failed. Please try again.");
+    }
+    return result;
+  }
+
+  function extractStudents(result) {
+    if (Array.isArray(result.students)) return result.students;
+    if (Array.isArray(result.data?.students)) return result.data.students;
+    if (Array.isArray(result.data)) return result.data;
+    if (Array.isArray(result.records)) return result.records;
+    return [];
+  }
+
+  async function loadStudents() {
+    if (!schoolId || !currentUser || loading) return;
+    loading=true;
+    $("refreshBtn").disabled=true;
+    $("studentsTable").innerHTML='<tr><td colspan="7" class="empty">Loading records...</td></tr>';
+    try {
+      const result=await apiRequest("/api/students?schoolId="+encodeURIComponent(schoolId));
+      students=extractStudents(result);
+      renderStudents();
+      updateStats();
+      hideNotice();
+    } catch(error) {
+      students=[];
+      renderStudents();
+      updateStats();
+      showNotice(error.message,"error");
+    } finally {
+      loading=false;
+      $("refreshBtn").disabled=false;
+    }
+  }
+
+  function updateStats() {
+    $("totalStudents").textContent=students.length;
+    $("maleStudents").textContent=students.filter(s=>String(s.gender||"").toLowerCase()==="male").length;
+    $("femaleStudents").textContent=students.filter(s=>String(s.gender||"").toLowerCase()==="female").length;
+  }
+
+  function renderStudents() {
+    const search=$("searchInput").value.trim().toLowerCase();
+    const filtered=students.filter(student=>{
+      const searchable=[fullName(student),student.admissionNumber,student.className,student.guardianName,student.guardianPhone].join(" ").toLowerCase();
+      return searchable.includes(search);
+    });
+    $("recordCount").textContent="Showing "+filtered.length+" of "+students.length+" student records";
+    if (!filtered.length) {
+      $("studentsTable").innerHTML='<tr><td colspan="7" class="empty">'+(students.length?"No students match your search.":"No student records yet. Register your first student.")+'</td></tr>';
+      return;
+    }
+    $("studentsTable").innerHTML=filtered.map(student=>{
+      const studentId=student.studentId||student.id||"";
+      return `<tr>
+        <td>${escapeHTML(student.admissionNumber||"Pending")}</td>
+        <td class="student-name">${escapeHTML(fullName(student)||"Unnamed Student")}</td>
+        <td>${escapeHTML(student.gender||"—")}</td>
+        <td>${escapeHTML(student.className||"—")}</td>
+        <td>${escapeHTML(student.guardianName||"—")}</td>
+        <td>${escapeHTML(student.guardianPhone||"—")}</td>
+        <td><button class="table-action" data-view="${escapeHTML(studentId)}">View Details</button></td>
+      </tr>`;
+    }).join("");
+    document.querySelectorAll("[data-view]").forEach(button=>{
+      button.addEventListener("click",()=>openStudentDetails(button.dataset.view));
+    });
+  }
+
+  function openStudentDetails(studentId) {
+    const student=students.find(s=>(s.studentId||s.id)===studentId);
+    if (!student) return;
+    const fields=[
+      ["Admission Number",student.admissionNumber],["First Name",student.firstName],
+      ["Middle Name",student.middleName],["Last Name",student.lastName],
+      ["Gender",student.gender],["Date of Birth",student.dateOfBirth],
+      ["Admission Date",student.admissionDate],["Class",student.className],
+      ["Class ID",student.classId],["Section",student.section],
+      ["Guardian Name",student.guardianName],["Guardian Phone",student.guardianPhone],
+      ["Guardian Email",student.guardianEmail],["Address",student.address]
+    ];
+    $("studentDetails").innerHTML=fields.map(([label,value])=>`
+      <div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value||"Not provided")}</strong></div>
+    `).join("");
+    $("detailsPanel").classList.remove("hidden");
+    $("detailsPanel").scrollIntoView({behavior:"smooth"});
+  }
+
+  function openRegistration() {
+    $("registrationPanel").classList.remove("hidden");
+    $("registrationPanel").scrollIntoView({behavior:"smooth"});
+  }
+  function closeRegistration() { $("registrationPanel").classList.add("hidden"); }
+
+  async function registerStudent(event) {
+    event.preventDefault();
+    if (!schoolId) { showNotice("Select a school before registering students.","error"); return; }
+
+    const form=$("studentForm");
+    const saveButton=$("saveStudentBtn");
+    if (!form.reportValidity()) return;
+
+    const payload=Object.fromEntries(new FormData(form).entries());
+    const today=new Date().toISOString().slice(0,10);
+    if (payload.dateOfBirth>today) { showNotice("Date of birth cannot be in the future.","error"); return; }
+    if (payload.admissionDate>today) { showNotice("Admission date cannot be in the future.","error"); return; }
+
+    saveButton.disabled=true;
+    saveButton.textContent="Saving Student...";
+    try {
+      const result=await apiRequest("/api/students",{
+        method:"POST",
+        body:JSON.stringify({schoolId,...payload})
+      });
+      form.reset();
+      closeRegistration();
+      const admissionNumber=result.student?.admissionNumber||result.admissionNumber||"";
+      showNotice("Student registered successfully!"+(admissionNumber?" Admission number: "+admissionNumber:""),"success");
+      await loadStudents();
+    } catch(error) {
+      showNotice(error.message,"error");
+    } finally {
+      saveButton.disabled=false;
+      saveButton.textContent="Save Student";
+    }
+  }
+
+  function setupNavigation() {
+    document.querySelectorAll("[data-page]").forEach(link=>{
+      const page=link.dataset.page;
+      link.href=page+"?schoolId="+encodeURIComponent(schoolId||"");
+      link.addEventListener("click",()=>{
+        sessionStorage.setItem(SCHOOL_ID_KEY,schoolId||"");
+        sessionStorage.setItem(SCHOOL_NAME_KEY,schoolName);
+      });
+    });
+  }
+
+  $("menuBtn").addEventListener("click",()=>{
+    $("sidebar").classList.toggle("open");
+    $("overlay").classList.toggle("show");
+  });
+  $("overlay").addEventListener("click",()=>{
+    $("sidebar").classList.remove("open");
+    $("overlay").classList.remove("show");
+  });
+  $("showFormBtn").addEventListener("click",openRegistration);
+  $("closeFormBtn").addEventListener("click",closeRegistration);
+  $("cancelFormBtn").addEventListener("click",closeRegistration);
+  $("closeDetailsBtn").addEventListener("click",()=>$("detailsPanel").classList.add("hidden"));
+  $("studentForm").addEventListener("submit",registerStudent);
+  $("searchInput").addEventListener("input",renderStudents);
+  $("refreshBtn").addEventListener("click",loadStudents);
+
+  $("logoutBtn").addEventListener("click",async event=>{
+    event.preventDefault();
+    try {
+      await signOut(auth);
+      sessionStorage.removeItem(SCHOOL_ID_KEY);
+      sessionStorage.removeItem(SCHOOL_NAME_KEY);
+      window.location.href="login.html";
+    } catch(error) { showNotice(error.message,"error"); }
+  });
+
+  onAuthStateChanged(auth,async user=>{
+    if (!user) { window.location.href="login.html"; return; }
+    if (!user.emailVerified) {
+      showNotice("Please verify your email address before accessing SCHOOL X.","error");
+      return;
+    }
+    currentUser=user;
+    $("userEmail").textContent=user.email||"Signed in";
+    if (!setSchoolContext()) return;
+    setupNavigation();
+    await loadStudents();
+  });
+</script>
+</body>
+</html>
