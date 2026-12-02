@@ -5,10 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071a35">
+  <meta name="description" content="SCHOOL X school management dashboard.">
   <title>Dashboard | SCHOOL X</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --navy: #071a35;
@@ -17,6 +22,7 @@
       --muted: #718096;
       --border: #e3e9f2;
       --green: #16834b;
+      --red: #c62828;
     }
 
     body {
@@ -27,13 +33,14 @@
     }
 
     header {
-      height: 70px;
+      min-height: 70px;
       background: white;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 5%;
+      padding: 12px 5%;
+      gap: 12px;
     }
 
     .brand {
@@ -43,7 +50,9 @@
       letter-spacing: -1px;
     }
 
-    .brand span { color: var(--blue); }
+    .brand span {
+      color: var(--blue);
+    }
 
     .account {
       display: flex;
@@ -54,6 +63,7 @@
     .avatar {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #e8eef9;
       color: var(--navy);
@@ -103,7 +113,8 @@
       color: var(--navy);
     }
 
-    button, .link-button {
+    button,
+    .link-button {
       border: 0;
       border-radius: 8px;
       padding: 12px 17px;
@@ -112,6 +123,7 @@
       font-size: 13px;
       text-decoration: none;
       display: inline-block;
+      text-align: center;
     }
 
     .primary {
@@ -158,6 +170,7 @@
       color: var(--navy);
       font-size: 18px;
       margin-bottom: 9px;
+      overflow-wrap: anywhere;
     }
 
     .school-card p {
@@ -203,10 +216,20 @@
       color: var(--muted);
       line-height: 1.6;
       margin-bottom: 18px;
+      overflow-wrap: anywhere;
     }
 
-    .error { color: #c62828; }
-    .success { color: var(--green); }
+    .error {
+      color: var(--red);
+    }
+
+    .success {
+      color: var(--green);
+    }
+
+    .retry-button {
+      margin-top: 12px;
+    }
 
     .selected-panel {
       margin-top: 25px;
@@ -236,12 +259,30 @@
     }
 
     @media (max-width: 600px) {
-      header { padding: 0 18px; }
-      .account-email { display: none; }
-      main { margin-top: 30px; }
-      .welcome h1 { font-size: 25px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-      .section-heading button { width: 100%; }
+      header {
+        padding: 12px 18px;
+      }
+
+      .account-email {
+        display: none;
+      }
+
+      main {
+        margin-top: 30px;
+      }
+
+      .welcome h1 {
+        font-size: 25px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-heading .link-button {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -253,28 +294,38 @@
 
   <div class="account">
     <div>
-      <div class="account-email" id="userEmail">Checking account...</div>
+      <div class="account-email" id="userEmail">
+        Checking account...
+      </div>
     </div>
+
     <div class="avatar" id="avatar">U</div>
-    <button class="secondary" id="logoutButton">Sign out</button>
+
+    <button class="secondary" id="logoutButton">
+      Sign out
+    </button>
   </div>
 </header>
 
 <main>
+
   <section class="welcome">
     <h1>Welcome to SCHOOL X</h1>
-    <p>Manage your educational institutions from one secure account.</p>
+    <p>
+      Manage your educational institutions from one secure account.
+    </p>
   </section>
 
   <section>
     <div class="section-heading">
       <h2>My School Workspaces</h2>
+
       <a class="link-button primary" href="./create-school.html">
         + Create School
       </a>
     </div>
 
-    <div class="message" id="status">
+    <div class="message" id="status" aria-live="polite">
       Checking your account and loading your school workspaces...
     </div>
 
@@ -283,12 +334,15 @@
 
   <section class="selected-panel" id="selectedPanel">
     <h3 id="selectedName">Selected workspace</h3>
+
     <p id="selectedDetails"></p>
+
     <p style="margin-top:10px">
       Your workspace has been selected. The school management modules
       will be connected in the next development stage.
     </p>
   </section>
+
 </main>
 
 <footer>
@@ -296,11 +350,16 @@
 </footer>
 
 <script type="module">
-  import { auth, onAuthStateChanged, signOut }
-    from "./assets/js/firebase.js";
 
+  import {
+    auth,
+    onAuthStateChanged,
+    signOut
+  } from "./assets/js/firebase.js";
+
+  // IMPORTANT: Correct Cloudflare Worker address
   const API =
-    "https://school-x-api.wisdomebubedaniel.workers.dev";
+    "https://school-x-api.wisdomebubedaniel2009.workers.dev";
 
   const statusBox = document.getElementById("status");
   const schoolGrid = document.getElementById("schoolGrid");
@@ -310,24 +369,81 @@
   const selectedPanel = document.getElementById("selectedPanel");
 
   let currentUser = null;
+  let loadingSchools = false;
 
   function showError(message) {
-    statusBox.textContent = message;
+    statusBox.replaceChildren();
+
+    const messageText = document.createElement("div");
+    messageText.textContent = message;
+
+    const retryButton = document.createElement("button");
+    retryButton.className = "primary retry-button";
+    retryButton.textContent = "Try Again";
+
+    retryButton.addEventListener("click", () => {
+      if (currentUser) {
+        loadSchools(currentUser);
+      }
+    });
+
+    statusBox.append(messageText, retryButton);
     statusBox.className = "message error";
   }
 
   function institutionLabel(type) {
     const labels = {
-      nursery_primary_secondary: "Nursery, Primary and Secondary",
-      higher_education: "Higher Education",
-      vocational_training: "Vocational Training",
-      other: "Other Institution"
+      nursery_primary_secondary:
+        "Nursery, Primary and Secondary",
+
+      higher_education:
+        "Higher Education",
+
+      vocational_training:
+        "Vocational Training",
+
+      other:
+        "Other Institution"
     };
 
     return labels[type] || type || "Educational Institution";
   }
 
+  function selectWorkspace(school, card, selectedLabel) {
+
+    document.querySelectorAll(".school-card").forEach(item => {
+      item.classList.remove("selected-card");
+    });
+
+    document.querySelectorAll(".selected-label").forEach(item => {
+      item.style.display = "none";
+    });
+
+    card.classList.add("selected-card");
+    selectedLabel.style.display = "block";
+
+    sessionStorage.setItem(
+      "schoolXSelectedSchoolId",
+      school.schoolId
+    );
+
+    sessionStorage.setItem(
+      "schoolXSelectedSchoolName",
+      school.schoolName
+    );
+
+    document.getElementById("selectedName").textContent =
+      school.schoolName;
+
+    document.getElementById("selectedDetails").textContent =
+      "Your selected workspace · " +
+      institutionLabel(school.institutionType);
+
+    selectedPanel.style.display = "block";
+  }
+
   function createSchoolCard(school) {
+
     const card = document.createElement("article");
     card.className = "school-card";
 
@@ -336,19 +452,24 @@
     icon.textContent = "🏫";
 
     const name = document.createElement("h3");
-    name.textContent = school.schoolName;
+    name.textContent = school.schoolName || "Unnamed School";
 
     const details = document.createElement("p");
+
     details.textContent =
       institutionLabel(school.institutionType) +
-      " · " + school.country +
+      " · " + (school.country || "") +
       (school.state ? " · " + school.state : "") +
-      " · Role: " + school.role.replaceAll("_", " ");
+      " · Role: " +
+      (school.role || "member").replaceAll("_", " ");
 
     const schoolStatus = document.createElement("span");
     schoolStatus.className = "school-status";
+
     schoolStatus.textContent =
-      school.status === "active" ? "ACTIVE WORKSPACE" : school.status;
+      school.status === "active"
+        ? "ACTIVE WORKSPACE"
+        : (school.status || "UNKNOWN").toUpperCase();
 
     const button = document.createElement("button");
     button.className = "primary";
@@ -360,93 +481,125 @@
     selectedLabel.textContent = "CURRENTLY SELECTED";
 
     button.addEventListener("click", () => {
-      document.querySelectorAll(".school-card").forEach(item => {
-        item.classList.remove("selected-card");
-      });
-
-      document.querySelectorAll(".selected-label").forEach(item => {
-        item.style.display = "none";
-      });
-
-      card.classList.add("selected-card");
-      selectedLabel.style.display = "block";
-
-      sessionStorage.setItem(
-        "schoolXSelectedSchoolId", school.schoolId
-      );
-      sessionStorage.setItem(
-        "schoolXSelectedSchoolName", school.schoolName
-      );
-
-      document.getElementById("selectedName").textContent =
-        school.schoolName;
-
-      document.getElementById("selectedDetails").textContent =
-        "Your selected workspace · " + institutionLabel(school.institutionType);
-
-      selectedPanel.style.display = "block";
+      selectWorkspace(school, card, selectedLabel);
     });
 
-    card.append(icon, name, details, schoolStatus, button, selectedLabel);
+    card.append(
+      icon,
+      name,
+      details,
+      schoolStatus,
+      button,
+      selectedLabel
+    );
+
     return card;
   }
 
   async function loadSchools(user) {
-    statusBox.textContent = "Loading your school workspaces...";
+
+    if (loadingSchools) return;
+
+    loadingSchools = true;
+
+    statusBox.textContent =
+      "Loading your school workspaces...";
+
     statusBox.className = "message";
     schoolGrid.replaceChildren();
+    selectedPanel.style.display = "none";
 
     try {
+
       const token = await user.getIdToken(true);
 
-      const response = await fetch(API + "/api/schools", {
-        method: "GET",
-        headers: {
-          "Authorization": "Bearer " + token
+      const response = await fetch(
+        API + "/api/schools",
+        {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + token
+          }
         }
-      });
+      );
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.error || "Unable to load school workspaces.");
+        throw new Error(
+          data.error || "Unable to load school workspaces."
+        );
       }
 
       if (!Array.isArray(data.schools)) {
-        throw new Error("The server returned an invalid school list.");
+        throw new Error(
+          "The server returned an invalid school list."
+        );
       }
 
       if (data.schools.length === 0) {
+
         statusBox.textContent =
-          "You do not have any active school workspaces yet. Create your first school to get started.";
+          "You do not have any active school workspaces yet. " +
+          "Create your first school to get started.";
+
         return;
       }
 
       statusBox.textContent =
         data.schools.length === 1
           ? "You have 1 active school workspace."
-          : "You have " + data.schools.length + " active school workspaces.";
+          : "You have " + data.schools.length +
+            " active school workspaces.";
+
+      statusBox.className = "message success";
 
       data.schools.forEach(school => {
-        schoolGrid.appendChild(createSchoolCard(school));
+        schoolGrid.appendChild(
+          createSchoolCard(school)
+        );
       });
 
-      const savedId = sessionStorage.getItem("schoolXSelectedSchoolId");
-      const savedSchool = data.schools.find(s => s.schoolId === savedId);
+      // Restore previously selected workspace
+      const savedId = sessionStorage.getItem(
+        "schoolXSelectedSchoolId"
+      );
+
+      const savedSchool = data.schools.find(
+        school => school.schoolId === savedId
+      );
 
       if (savedSchool) {
+
         const cards = [...schoolGrid.children];
         const index = data.schools.indexOf(savedSchool);
-        cards[index]?.querySelector("button")?.click();
+        const selectedCard = cards[index];
+
+        if (selectedCard) {
+          const button = selectedCard.querySelector("button");
+
+          if (button) {
+            button.click();
+          }
+        }
       }
 
     } catch (error) {
+
       console.error("School directory error:", error);
-      showError(error.message || "Something went wrong.");
+
+      showError(
+        error.message || "Something went wrong. Please try again."
+      );
+
+    } finally {
+      loadingSchools = false;
     }
   }
 
+  // Firebase authentication listener
   onAuthStateChanged(auth, async user => {
+
     if (!user) {
       window.location.replace("./login.html");
       return;
@@ -459,25 +612,42 @@
       return;
     }
 
-    userEmail.textContent = user.email || "Signed in";
-    avatar.textContent = (user.email || "U").charAt(0).toUpperCase();
+    userEmail.textContent =
+      user.email || "Signed in";
+
+    avatar.textContent =
+      (user.email || "U").charAt(0).toUpperCase();
 
     await loadSchools(user);
   });
 
+  // Sign out
   logoutButton.addEventListener("click", async () => {
+
     logoutButton.disabled = true;
 
     try {
-      sessionStorage.removeItem("schoolXSelectedSchoolId");
-      sessionStorage.removeItem("schoolXSelectedSchoolName");
+
+      sessionStorage.removeItem(
+        "schoolXSelectedSchoolId"
+      );
+
+      sessionStorage.removeItem(
+        "schoolXSelectedSchoolName"
+      );
+
       await signOut(auth);
+
       window.location.replace("./login.html");
+
     } catch (error) {
+
       alert("Unable to sign out: " + error.message);
+
       logoutButton.disabled = false;
     }
   });
+
 </script>
 
 </body>
