@@ -21,6 +21,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
   <div class="school-label">CURRENT SCHOOL<strong id="sideSchoolName">Loading school…</strong></div>
   <div class="nav-title">WORKSPACE</div>
   <nav class="nav">
+    <a id="workspacesLink" href="dashboard.html">⌂ <span>My Workspaces</span></a>
     <a id="overviewLink" href="school-dashboard.html">▦ <span>School Overview</span></a>
     <a class="active" href="#" aria-current="page">♙ <span>Students</span></a>
     <a class="disabled" href="#" aria-disabled="true">♧ <span>Teachers</span></a>
@@ -30,7 +31,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
     <a class="disabled" href="#" aria-disabled="true">₦ <span>Fees & Payments</span></a>
     <a id="setupLink" href="school-setup.html">⚙ <span>School Profile & Setup</span></a>
   </nav>
-  <div class="sidebar-foot">SCHOOL X · Smarter Schools, Simpler Management</div>
+  <div class="sidebar-foot">
+    SCHOOL X · Smarter Schools, Simpler Management<br>
+    <a href="dashboard.html" style="color:#c4d2e6;text-decoration:underline">Return to My Workspaces</a>
+  </div>
 </aside>
 <div class="shell"><main class="main">
 <header class="topbar">
@@ -93,6 +97,7 @@ function withSchool(page) {
   if (schoolName) url.searchParams.set("schoolName", schoolName);
   return url.pathname.split("/").pop() + url.search;
 }
+$("workspacesLink").href = "dashboard.html";
 $("overviewLink").href = withSchool("school-dashboard.html");
 $("setupLink").href = withSchool("school-setup.html");
 $("sideSchoolName").textContent = schoolName || "Selected school";
@@ -187,16 +192,18 @@ onAuthStateChanged(auth, user => {
 });
 
 $("studentForm").addEventListener("submit", async event => {
-  event.preventDefault(); clearAlert("formAlert");
+  event.preventDefault();
+  const studentForm = event.currentTarget;
+  clearAlert("formAlert");
   if (!schoolId) return alertBox("formAlert","Select a school workspace first.");
-  const form = new FormData(event.currentTarget);
+  const form = new FormData(studentForm);
   const payload = Object.fromEntries(form.entries());
   payload.schoolId = schoolId;
   $("saveStudent").disabled = true; $("saveStudent").textContent = "Saving…";
   try {
     await api("/api/students", {method:"POST", body:JSON.stringify(payload)});
     alertBox("formAlert","Student record saved successfully.","success");
-    event.currentTarget.reset();
+    studentForm.reset();
     await loadStudents();
   } catch (error) {
     alertBox("formAlert",error.message);
