@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102c55">
+  <title>Create School Workspace | SCHOOL X</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #172b4d;
+    }
+
+    header {
+      background: #102c55;
+      color: white;
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: #69b6ff; }
+
+    .container {
+      max-width: 650px;
+      margin: 45px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 15px;
+      box-shadow: 0 8px 35px #122b5012;
+    }
+
+    h1 { margin-top: 0; font-size: 27px; }
+    .subtitle { color: #64748b; line-height: 1.6; }
+
+    label {
+      display: block;
+      margin: 19px 0 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d5deeb;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+      color: #172b4d;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #7ab5ff;
+      border-color: #245da5;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: #174b91;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .success { display: block !important; background: #e6f7ed; color: #166534; }
+    .error { display: block !important; background: #fff0f0; color: #b42318; }
+
+    .user-info {
+      background: #eef4fc;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 18px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8793a5;
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    @media(max-width: 500px) {
+      .card { padding: 22px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SCHOOL <span>X</span></div>
+  <div style="font-size:12px">School Management Platform</div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h1>Create a school workspace</h1>
+
+    <p class="subtitle">
+      Set up a new school on SCHOOL X. You can create and manage
+      multiple school workspaces using one account.
+    </p>
+
+    <div class="user-info" id="accountInfo">
+      Checking your account...
+    </div>
+
+    <form id="schoolForm">
+
+      <label for="schoolName">School name *</label>
+      <input
+        id="schoolName"
+        type="text"
+        maxlength="120"
+        placeholder="Enter your school's official name"
+        required
+      >
+
+      <label for="institutionType">Institution type *</label>
+      <select id="institutionType" required>
+        <option value="">Select institution type</option>
+        <option value="nursery_primary_secondary">
+          Nursery, Primary and Secondary School
+        </option>
+        <option value="higher_education">
+          College, Polytechnic or University
+        </option>
+        <option value="vocational_training">
+          Vocational or Training Institution
+        </option>
+        <option value="other">Other Institution</option>
+      </select>
+
+      <label for="country">Country *</label>
+      <input
+        id="country"
+        type="text"
+        value="Nigeria"
+        maxlength="80"
+        required
+      >
+
+      <label for="state">State / Region</label>
+      <input
+        id="state"
+        type="text"
+        placeholder="e.g. Abia State"
+        maxlength="80"
+      >
+
+      <button type="submit" id="submitButton">
+        Create School Workspace
+      </button>
+    </form>
+
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="footer">
+  SCHOOL X © 2026 · Smarter Schools. Simpler Management. Better Education.
+</div>
+
+<script type="module">
+  import {
+    auth,
+    onAuthStateChanged,
+    signOut
+  } from "./assets/js/firebase.js";
+
+  import {
+    getIdToken
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  const API_URL =
+    "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+
+  const form = document.getElementById("schoolForm");
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+  const accountInfo = document.getElementById("accountInfo");
+
+  let currentUser = null;
+  let accountReady = false;
+
+  function showMessage(text, type) {
+    message.className = type;
+    message.textContent = text;
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    accountReady = false;
+
+    if (!user) {
+      accountInfo.textContent = "You are not signed in.";
+      button.disabled = true;
+      showMessage(
+        "Please sign in to SCHOOL X before creating a school.",
+        "error"
+      );
+      return;
+    }
+
+    if (!user.emailVerified) {
+      accountInfo.textContent = "Your email is not verified.";
+      button.disabled = true;
+      showMessage(
+        "Please verify your email address before creating a school.",
+        "error"
+      );
+      return;
+    }
+
+    accountInfo.textContent =
+      "Signed in as: " + user.email +
+      " · Verified account";
+
+    accountReady = true;
+    button.disabled = false;
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!currentUser || !accountReady) {
+      showMessage("Please sign in with a verified account.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating workspace...";
+
+    message.className = "";
+    message.style.display = "none";
+
+    try {
+      const idToken = await getIdToken(currentUser);
+
+      const payload = {
+        schoolName: document.getElementById("schoolName").value.trim(),
+        institutionType: document.getElementById("institutionType").value,
+        country: document.getElementById("country").value.trim(),
+        state: document.getElementById("state").value.trim()
+      };
+
+      const response = await fetch(
+        API_URL + "/api/schools/create",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + idToken,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || result.error || "Workspace creation failed."
+        );
+      }
+
+      showMessage(
+        "Your school workspace has been created successfully!\n\n" +
+        "School: " + result.school.schoolName +
+        "\nSchool ID: " + result.school.schoolId +
+        "\nYour role: " + result.school.role +
+        "\n\nYour dashboard will be available after the next setup stage.",
+        "success"
+      );
+
+      form.reset();
+
+      document.getElementById("country").value = "Nigeria";
+
+    } catch (error) {
+      console.error("School creation error:", error);
+
+      showMessage(
+        error.message || "Unable to create your school workspace. Please try again.",
+        "error"
+      );
+    } finally {
+      button.disabled = !accountReady;
+      button.textContent = "Create School Workspace";
+    }
+  });
+</script>
+
+</body>
+</html>
