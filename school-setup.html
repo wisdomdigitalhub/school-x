@@ -1,0 +1,1152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <meta name="description" content="Configure your SCHOOL X institution workspace.">
+  <title>School Setup | SCHOOL X</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #071a35;
+      --blue: #174ea6;
+      --background: #f3f6fb;
+      --muted: #718096;
+      --border: #e1e8f1;
+      --green: #16834b;
+      --red: #c62828;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: #17243a;
+      min-height: 100vh;
+    }
+
+    header {
+      min-height: 70px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5%;
+      gap: 15px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-email {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    button, .button-link {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 17px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .secondary {
+      background: #eaf0fa;
+      color: var(--navy);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    main {
+      width: min(900px, 94%);
+      margin: 35px auto;
+      padding-bottom: 50px;
+    }
+
+    .intro {
+      margin-bottom: 25px;
+    }
+
+    .intro h1 {
+      color: var(--navy);
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .progress {
+      height: 7px;
+      background: #e1e8f1;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    .school-heading {
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .school-heading small {
+      color: #c5d4ed;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .school-heading h2 {
+      font-size: 21px;
+      margin-top: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .school-heading p {
+      font-size: 12px;
+      color: #d3deef;
+      margin-top: 7px;
+    }
+
+    .form-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 21px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #35445b;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      outline: none;
+      background: white;
+      color: #17243a;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23, 78, 166, .09);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .education-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .education-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .education-option input {
+      width: auto;
+      accent-color: var(--blue);
+    }
+
+    .period-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 13px;
+    }
+
+    .period-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 13px;
+      gap: 10px;
+    }
+
+    .period-top strong {
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .remove-period {
+      color: var(--red);
+      background: #fff0f0;
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .message {
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .error {
+      display: block;
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .success {
+      display: block;
+      background: #e9f8ef;
+      color: var(--green);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      min-width: 150px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 11px;
+      color: #8792a3;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        padding: 12px 4%;
+      }
+
+      .user-email {
+        display: none;
+      }
+
+      main {
+        margin-top: 25px;
+      }
+
+      .intro h1 {
+        font-size: 24px;
+      }
+
+      .form-section {
+        padding: 17px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .period-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .education-list {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions button,
+      .actions a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SCHOOL <span>X</span></div>
+
+  <div class="header-right">
+    <span class="user-email" id="userEmail">Loading account...</span>
+    <a href="./dashboard.html" class="button-link secondary">
+      Back to Dashboard
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h1>Set Up Your School</h1>
+    <p>
+      Complete your institution's information to configure your
+      SCHOOL X workspace. You can update these details later.
+    </p>
+
+    <div class="progress"><span></span></div>
+  </section>
+
+  <section class="school-heading">
+    <small>Workspace being configured</small>
+    <h2 id="schoolName">Loading school...</h2>
+    <p id="institutionType">Checking institution type...</p>
+  </section>
+
+  <div class="message" id="message" role="alert"></div>
+
+  <form id="setupForm">
+
+    <!-- SCHOOL PROFILE -->
+
+    <section class="form-section">
+      <h2 class="section-title">1. School Contact Information</h2>
+
+      <p class="section-description">
+        Provide the official contact and location information
+        for your institution.
+      </p>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="phone">Official Phone Number *</label>
+          <input
+            id="phone"
+            type="tel"
+            placeholder="+234 800 000 0000"
+            required
+            minlength="7"
+            maxlength="30"
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">Official School Email *</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="school@example.com"
+            required
+            maxlength="120"
+          >
+        </div>
+
+        <div class="field full">
+          <label for="website">School Website (Optional)</label>
+          <input
+            id="website"
+            type="url"
+            placeholder="https://www.yourschool.com"
+            maxlength="180"
+          >
+        </div>
+
+        <div class="field full">
+          <label for="address">Street Address *</label>
+          <input
+            id="address"
+            type="text"
+            placeholder="Enter your school's full address"
+            required
+            minlength="5"
+            maxlength="250"
+          >
+        </div>
+
+        <div class="field">
+          <label for="city">City / Town *</label>
+          <input
+            id="city"
+            type="text"
+            placeholder="Enter city or town"
+            required
+            maxlength="100"
+          >
+        </div>
+
+        <div class="field">
+          <label for="state">State / Province *</label>
+          <input
+            id="state"
+            type="text"
+            placeholder="Enter state or province"
+            required
+            maxlength="100"
+          >
+        </div>
+
+        <div class="field">
+          <label for="country">Country *</label>
+          <input
+            id="country"
+            type="text"
+            value="Nigeria"
+            required
+            maxlength="100"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INSTITUTION DETAILS -->
+
+    <section class="form-section">
+      <h2 class="section-title">2. Institution Details</h2>
+
+      <p class="section-description">
+        Tell us about the ownership and educational services
+        your institution provides.
+      </p>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="ownershipType">Ownership Type *</label>
+          <select id="ownershipType" required>
+            <option value="">Select ownership</option>
+            <option value="private">Private</option>
+            <option value="public">Public</option>
+            <option value="government">Government</option>
+            <option value="mission">Mission / Faith-based</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency">School Currency *</label>
+          <select id="currency" required>
+            <option value="NGN">NGN — Nigerian Naira</option>
+            <option value="USD">USD — US Dollar</option>
+            <option value="GHS">GHS — Ghanaian Cedi</option>
+            <option value="KES">KES — Kenyan Shilling</option>
+            <option value="ZAR">ZAR — South African Rand</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="EUR">EUR — Euro</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="description">About Your Institution</label>
+          <textarea
+            id="description"
+            maxlength="1000"
+            placeholder="Briefly describe your institution..."
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div style="margin-top:22px">
+        <label>Education Levels Offered</label>
+
+        <p class="hint" style="margin-bottom:12px">
+          Select every level your institution offers.
+        </p>
+
+        <div class="education-list" id="educationLevels"></div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC CALENDAR -->
+
+    <section class="form-section">
+      <h2 class="section-title">3. Academic Calendar</h2>
+
+      <p class="section-description">
+        Configure the academic session and the terms or semesters
+        used by your institution.
+      </p>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="academicYear">Academic Session / Year *</label>
+          <input
+            id="academicYear"
+            type="text"
+            placeholder="2026/2027"
+            required
+            maxlength="30"
+          >
+          <p class="hint">
+            Example: 2026/2027
+          </p>
+        </div>
+
+      </div>
+
+      <div style="margin-top:24px">
+        <label>Academic Terms / Semesters *</label>
+
+        <p class="hint" style="margin-bottom:13px">
+          Add the periods your institution uses. You can add up to four.
+        </p>
+
+        <div id="periodContainer"></div>
+
+        <button
+          type="button"
+          class="secondary"
+          id="addPeriod"
+        >
+          + Add Academic Period
+        </button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a href="./dashboard.html" class="button-link secondary">
+        Save Later / Back
+      </a>
+
+      <button
+        type="submit"
+        class="primary"
+        id="saveButton"
+      >
+        Save School Setup
+      </button>
+    </div>
+
+  </form>
+
+</main>
+
+<footer>
+  SCHOOL X — Smarter Schools. Simpler Management. Better Education.
+</footer>
+
+<script type="module">
+
+  import {
+    auth,
+    onAuthStateChanged
+  } from "./assets/js/firebase.js";
+
+  const API =
+    "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+
+  const schoolId = sessionStorage.getItem(
+    "schoolXSelectedSchoolId"
+  );
+
+  const savedSchoolName = sessionStorage.getItem(
+    "schoolXSelectedSchoolName"
+  );
+
+  const message = document.getElementById("message");
+  const form = document.getElementById("setupForm");
+  const saveButton = document.getElementById("saveButton");
+  const periodContainer = document.getElementById("periodContainer");
+  const addPeriodButton = document.getElementById("addPeriod");
+
+  let currentUser = null;
+  let currentInstitutionType = "";
+  let periodCount = 0;
+  let pageReady = false;
+
+  const educationOptions = {
+    nursery_primary_secondary: [
+      "Nursery",
+      "Primary",
+      "Junior Secondary",
+      "Senior Secondary"
+    ],
+
+    higher_education: [
+      "Undergraduate",
+      "Postgraduate",
+      "Diploma",
+      "Certificate",
+      "Professional Studies"
+    ],
+
+    vocational_training: [
+      "Vocational Training",
+      "Technical Education",
+      "Professional Training",
+      "Certificate Programmes"
+    ],
+
+    other: [
+      "Early Childhood Education",
+      "Primary Education",
+      "Secondary Education",
+      "Higher Education",
+      "Vocational Education",
+      "Other"
+    ]
+  };
+
+  function showMessage(text, type = "error") {
+    message.textContent = text;
+    message.className = "message " + type;
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+  function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+  }
+
+  function setValue(id, value) {
+    const element = document.getElementById(id);
+
+    if (element && value !== null && value !== undefined) {
+      element.value = value;
+    }
+  }
+
+  function escapeText(value) {
+    return String(value || "").replaceAll("_", " ");
+  }
+
+  function renderEducationOptions(type, selected = []) {
+    const container = document.getElementById("educationLevels");
+    container.replaceChildren();
+
+    const options = educationOptions[type] || educationOptions.other;
+
+    options.forEach((option, index) => {
+      const label = document.createElement("label");
+      label.className = "education-option";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "educationLevel";
+      checkbox.value = option;
+      checkbox.checked = selected.includes(option);
+
+      const text = document.createElement("span");
+      text.textContent = option;
+
+      label.append(checkbox, text);
+      container.appendChild(label);
+    });
+  }
+
+  function addAcademicPeriod(period = {}) {
+    if (periodCount >= 4) {
+      showMessage("You can add a maximum of four academic periods.");
+      return;
+    }
+
+    periodCount++;
+
+    const card = document.createElement("div");
+    card.className = "period-card";
+
+    const top = document.createElement("div");
+    top.className = "period-top";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Academic Period " + periodCount;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-period";
+    remove.textContent = "Remove";
+
+    remove.addEventListener("click", () => {
+      card.remove();
+      updatePeriodHeadings();
+    });
+
+    top.append(heading, remove);
+
+    const grid = document.createElement("div");
+    grid.className = "period-grid";
+
+    const fields = [
+      {
+        key: "name",
+        label: "Period Name",
+        type: "text",
+        placeholder: "First Term"
+      },
+      {
+        key: "startDate",
+        label: "Start Date",
+        type: "date"
+      },
+      {
+        key: "endDate",
+        label: "End Date",
+        type: "date"
+      }
+    ];
+
+    fields.forEach(field => {
+      const wrapper = document.createElement("div");
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+
+      label.textContent = field.label;
+      input.type = field.type;
+      input.dataset.field = field.key;
+
+      if (field.placeholder) {
+        input.placeholder = field.placeholder;
+      }
+
+      input.required = true;
+      input.value = period[field.key] || "";
+
+      wrapper.append(label, input);
+      grid.appendChild(wrapper);
+    });
+
+    card.append(top, grid);
+    periodContainer.appendChild(card);
+
+    updatePeriodHeadings();
+  }
+
+  function updatePeriodHeadings() {
+    const cards = [...periodContainer.children];
+
+    cards.forEach((card, index) => {
+      const heading = card.querySelector("strong");
+      heading.textContent = "Academic Period " + (index + 1);
+    });
+
+    periodCount = cards.length;
+  }
+
+  function collectAcademicPeriods() {
+    const periods = [];
+
+    [...periodContainer.children].forEach(card => {
+      const period = {};
+
+      card.querySelectorAll("[data-field]").forEach(input => {
+        period[input.dataset.field] = input.value.trim();
+      });
+
+      periods.push(period);
+    });
+
+    return periods;
+  }
+
+  function collectEducationLevels() {
+    return [
+      ...document.querySelectorAll(
+        'input[name="educationLevel"]:checked'
+      )
+    ].map(input => input.value);
+  }
+
+  async function apiRequest(path, method = "GET", body = null) {
+    const token = await currentUser.getIdToken(true);
+
+    const options = {
+      method,
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    };
+
+    if (body !== null) {
+      options.headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(API + path, options);
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.message || data.error || "Request failed."
+      );
+    }
+
+    return data;
+  }
+
+  function explainError(error) {
+    const messages = {
+      AUTHENTICATION_REQUIRED:
+        "Please sign in again.",
+
+      SCHOOL_NOT_FOUND:
+        "This school workspace could not be found.",
+
+      SCHOOL_ACCESS_DENIED:
+        "You do not have access to this school.",
+
+      SCHOOL_SETUP_PERMISSION_DENIED:
+        "Only an authorized school owner or administrator can complete this setup.",
+
+      INVALID_SCHOOL_PHONE:
+        "Enter a valid school phone number.",
+
+      INVALID_SCHOOL_EMAIL:
+        "Enter a valid school email address.",
+
+      INVALID_SCHOOL_ADDRESS:
+        "Enter the school's full street address.",
+
+      INVALID_SCHOOL_CITY:
+        "Enter a valid city or town.",
+
+      INVALID_SCHOOL_STATE:
+        "Enter a valid state or province.",
+
+      INVALID_SCHOOL_COUNTRY:
+        "Enter a valid country.",
+
+      INVALID_OWNERSHIP_TYPE:
+        "Select a valid ownership type.",
+
+      INVALID_ACADEMIC_YEAR:
+        "Enter a valid academic year.",
+
+      INVALID_ACADEMIC_PERIOD:
+        "Check your academic period names and dates.",
+
+      INVALID_ACADEMIC_PERIODS:
+        "Add at least one academic period.",
+
+      INVALID_SCHOOL_WEBSITE:
+        "Enter a valid website address beginning with http:// or https://.",
+
+      SCHOOL_SETUP_SAVE_FAILED:
+        "The server could not save your school setup. Please try again."
+    };
+
+    return messages[error.message] || error.message;
+  }
+
+  async function loadExistingSetup() {
+    if (!schoolId) {
+      showMessage(
+        "No school workspace is selected. Please return to your dashboard and select a school."
+      );
+      form.style.display = "none";
+      return;
+    }
+
+    document.getElementById("schoolName").textContent =
+      savedSchoolName || "Selected School";
+
+    try {
+      const result = await apiRequest(
+        "/api/schools/setup?schoolId=" +
+        encodeURIComponent(schoolId)
+      );
+
+      const setup = result.setup;
+      const profile = setup.profile || {};
+
+      document.getElementById("schoolName").textContent =
+        setup.schoolName || savedSchoolName || "Your School";
+
+      currentInstitutionType = setup.institutionType || "";
+
+      document.getElementById("institutionType").textContent =
+        escapeText(currentInstitutionType);
+
+      setValue("phone", profile.contactPhone);
+      setValue("email", profile.contactEmail || currentUser.email);
+      setValue("website", profile.website);
+      setValue("address", profile.address);
+      setValue("city", profile.city);
+      setValue("state", profile.state);
+      setValue("country", profile.country || "Nigeria");
+      setValue("ownershipType", profile.ownershipType);
+      setValue("description", profile.schoolDescription);
+      setValue("academicYear", profile.academicYear);
+      setValue("currency", profile.currency || "NGN");
+
+      renderEducationOptions(
+        currentInstitutionType,
+        profile.educationLevels || []
+      );
+
+      periodContainer.replaceChildren();
+      periodCount = 0;
+
+      const existingPeriods = profile.academicPeriods || [];
+
+      if (existingPeriods.length) {
+        existingPeriods.forEach(period => {
+          addAcademicPeriod(period);
+        });
+      } else {
+        addAcademicPeriod();
+        addAcademicPeriod();
+        addAcademicPeriod();
+      }
+
+      saveButton.textContent = setup.setupCompleted
+        ? "Update School Setup"
+        : "Save School Setup";
+
+      pageReady = true;
+
+    } catch (error) {
+      console.error("School setup loading failed:", error);
+
+      showMessage(explainError(error));
+
+      if (
+        error.message === "SCHOOL_NOT_FOUND" ||
+        error.message === "SCHOOL_ACCESS_DENIED" ||
+        error.message === "SCHOOL_SETUP_PERMISSION_DENIED"
+      ) {
+        form.style.display = "none";
+      }
+    }
+  }
+
+  addPeriodButton.addEventListener("click", () => {
+    clearMessage();
+    addAcademicPeriod();
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!pageReady || !currentUser) {
+      showMessage("Your school setup is not ready yet.");
+      return;
+    }
+
+    clearMessage();
+
+    const educationLevels = collectEducationLevels();
+    const academicPeriods = collectAcademicPeriods();
+
+    if (educationLevels.length === 0) {
+      showMessage("Select at least one education level.");
+      return;
+    }
+
+    if (academicPeriods.length === 0) {
+      showMessage("Add at least one academic period.");
+      return;
+    }
+
+    for (const period of academicPeriods) {
+      if (
+        !period.name ||
+        !period.startDate ||
+        !period.endDate ||
+        period.startDate > period.endDate
+      ) {
+        showMessage(
+          "Complete every academic period and ensure the end date is not before the start date."
+        );
+        return;
+      }
+    }
+
+    const payload = {
+      schoolId,
+
+      phone: document.getElementById("phone").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      website: document.getElementById("website").value.trim(),
+
+      address: document.getElementById("address").value.trim(),
+      city: document.getElementById("city").value.trim(),
+      state: document.getElementById("state").value.trim(),
+      country: document.getElementById("country").value.trim(),
+
+      ownershipType:
+        document.getElementById("ownershipType").value,
+
+      description:
+        document.getElementById("description").value.trim(),
+
+      academicYear:
+        document.getElementById("academicYear").value.trim(),
+
+      currency:
+        document.getElementById("currency").value,
+
+      educationLevels,
+      academicPeriods
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving School Setup...";
+
+    try {
+      const result = await apiRequest(
+        "/api/schools/setup",
+        "POST",
+        payload
+      );
+
+      showMessage(
+        result.message ||
+        "Your school setup has been saved successfully.",
+        "success"
+      );
+
+      saveButton.textContent = "Setup Saved Successfully";
+
+      setTimeout(() => {
+        window.location.href = "./dashboard.html";
+      }, 1800);
+
+    } catch (error) {
+      console.error("School setup save failed:", error);
+
+      showMessage(explainError(error));
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Save School Setup";
+    }
+  });
+
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      window.location.replace("./login.html");
+      return;
+    }
+
+    if (!user.emailVerified) {
+      window.location.replace("./login.html");
+      return;
+    }
+
+    currentUser = user;
+
+    document.getElementById("userEmail").textContent =
+      user.email || "Signed in";
+
+    await loadExistingSetup();
+  });
+
+</script>
+
+</body>
+</html>
