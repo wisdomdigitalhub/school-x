@@ -4,18 +4,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10264a">
+  <meta name="theme-color" content="#071a35">
   <title>Sign In | SCHOOL X</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
       background: #f3f6fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       color: #17243a;
     }
 
@@ -23,137 +29,171 @@
       width: 100%;
       max-width: 440px;
       background: white;
-      padding: 38px;
-      border-radius: 15px;
-      border: 1px solid #e5eaf2;
-      box-shadow: 0 15px 45px #10264a12;
+      padding: 38px 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 45px rgba(7, 26, 53, 0.10);
     }
 
     .brand {
       text-align: center;
-      color: #10264a;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1px;
       margin-bottom: 30px;
     }
 
-    .brand span { color: #2459a6; }
+    .logo {
+      display: inline-block;
+      background: #071a35;
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
 
     h1 {
-      color: #10264a;
-      font-size: 26px;
+      font-size: 25px;
       margin-bottom: 9px;
+      color: #071a35;
     }
 
-    .intro {
-      color: #65738a;
+    .subtitle {
+      color: #718096;
       font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 27px;
+      line-height: 1.5;
     }
 
-    .field { margin-bottom: 19px; }
+    .field {
+      margin-bottom: 19px;
+    }
 
     label {
       display: block;
-      color: #33445e;
-      font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
     input {
       width: 100%;
       padding: 14px;
-      border: 1px solid #dce3ed;
-      border-radius: 7px;
+      border: 1px solid #d9e0ea;
+      border-radius: 9px;
       outline: none;
-      font-size: 14px;
+      font-size: 15px;
+      background: #fff;
     }
 
     input:focus {
-      border-color: #2459a6;
-      box-shadow: 0 0 0 3px #2459a61a;
+      border-color: #1456a0;
+      box-shadow: 0 0 0 3px rgba(20, 86, 160, 0.09);
     }
 
     .forgot {
+      display: block;
       text-align: right;
-      margin: -5px 0 23px;
-      font-size: 12px;
-    }
-
-    a {
-      color: #2459a6;
+      margin: -5px 0 20px;
+      color: #1456a0;
+      font-size: 13px;
       text-decoration: none;
-      font-weight: 700;
+      cursor: pointer;
     }
 
     button {
       width: 100%;
       padding: 15px;
-      background: #10264a;
+      background: #071a35;
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    button:hover { background: #1c4074; }
-
-    .register {
-      text-align: center;
-      color: #65738a;
-      font-size: 13px;
-      margin-top: 23px;
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
-    .back {
-      display: block;
-      text-align: center;
-      font-size: 12px;
-      margin-top: 24px;
-      color: #65738a;
+    .secondary {
+      background: #eaf0f8;
+      color: #071a35;
+      margin-top: 12px;
     }
 
     .message {
       display: none;
-      background: #f0f5ff;
-      color: #344f78;
-      padding: 12px;
-      border-radius: 7px;
-      margin-bottom: 17px;
+      padding: 13px;
+      border-radius: 9px;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
+      margin-bottom: 17px;
+      overflow-wrap: anywhere;
     }
 
-    @media(max-width: 480px) {
-      .container { padding: 28px 22px; }
+    .success {
+      display: block;
+      background: #e8f7ee;
+      color: #17663a;
+    }
+
+    .error {
+      display: block;
+      background: #fff0f0;
+      color: #a32626;
+    }
+
+    .info {
+      display: block;
+      background: #edf4ff;
+      color: #174a83;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #718096;
+      line-height: 1.8;
+    }
+
+    .footer a {
+      color: #1456a0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .security {
+      text-align: center;
+      font-size: 12px;
+      color: #8a96a8;
+      margin-top: 22px;
     }
   </style>
 </head>
+
 <body>
-
   <main class="container">
-    <div class="brand">SCHOOL <span>X</span></div>
 
-    <h1>Welcome Back</h1>
-    <p class="intro">
-      Sign in to your SCHOOL X account to manage your institution.
-    </p>
+    <div class="brand">
+      <div class="logo">SCHOOL X</div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">
+        Sign in to access your school's management workspace.
+      </p>
+    </div>
 
-    <div class="message" id="message"></div>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
 
     <form id="loginForm">
+
       <div class="field">
         <label for="email">Email Address</label>
         <input
           type="email"
           id="email"
-          name="email"
-          placeholder="Enter your email"
+          placeholder="Enter your email address"
           autocomplete="email"
           required
         >
@@ -164,47 +204,190 @@
         <input
           type="password"
           id="password"
-          name="password"
           placeholder="Enter your password"
           autocomplete="current-password"
           required
         >
       </div>
 
-      <div class="forgot">
-        <a href="#" id="forgotPassword">Forgot password?</a>
-      </div>
+      <a class="forgot" id="forgotPassword" href="#">
+        Forgot your password?
+      </a>
 
-      <button type="submit">Sign In</button>
+      <button type="submit" id="loginButton">
+        Sign In
+      </button>
+
     </form>
 
-    <div class="register">
-      New to SCHOOL X?
-      <a href="register.html">Register your institution</a>
+    <button
+      type="button"
+      id="resendButton"
+      class="secondary"
+      hidden
+    >
+      Resend Verification Email
+    </button>
+
+    <div class="footer">
+      Don't have a SCHOOL X account?
+      <a href="./register.html">Create an account</a>
     </div>
 
-    <a class="back" href="index.html">← Back to Homepage</a>
+    <div class="security">
+      Secure authentication powered by Firebase.
+    </div>
+
   </main>
 
-  <script>
-    const message = document.getElementById("message");
+  <script type="module">
+    import {
+      auth,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signOut
+    } from "./assets/js/firebase.js";
 
-    document.getElementById("loginForm").addEventListener("submit", function(event) {
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginButton = document.getElementById("loginButton");
+    const messageBox = document.getElementById("message");
+    const forgotPassword = document.getElementById("forgotPassword");
+    const resendButton = document.getElementById("resendButton");
+
+    function showMessage(message, type = "info") {
+      messageBox.textContent = message;
+      messageBox.className = "message " + type;
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function explainError(error) {
+      const errors = {
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/user-not-found": "No account was found with this email.",
+        "auth/wrong-password": "Incorrect email or password.",
+        "auth/too-many-requests": "Too many attempts. Please try again later.",
+        "auth/network-request-failed": "Network error. Check your internet connection.",
+        "auth/user-disabled": "This account has been disabled.",
+        "auth/operation-not-allowed": "Email and password sign-in is not enabled."
+      };
+
+      return errors[error.code] || "Unable to complete your request. Please try again.";
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      clearMessage();
+      resendButton.hidden = true;
 
-      message.style.display = "block";
-      message.textContent =
-        "The login interface is ready. Firebase authentication will be connected in the next development stage.";
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+
+      try {
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        if (!credential.user.emailVerified) {
+          resendButton.hidden = false;
+
+          showMessage(
+            "Your email address has not been verified. Please check your inbox or request another verification email.",
+            "info"
+          );
+
+          return;
+        }
+
+        showMessage(
+          "Sign-in successful! Your email is verified. SCHOOL X will take you to your school workspace once account setup and permissions are ready.",
+          "success"
+        );
+
+        // Dashboard access will be added after secure school provisioning.
+
+      } catch (error) {
+        showMessage(explainError(error), "error");
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In";
+      }
     });
 
-    document.getElementById("forgotPassword").addEventListener("click", function(event) {
-      event.preventDefault();
+    resendButton.addEventListener("click", async () => {
+      const user = auth.currentUser;
 
-      message.style.display = "block";
-      message.textContent =
-        "Password recovery will be available after Firebase authentication is connected.";
+      if (!user) {
+        showMessage(
+          "Please sign in again before requesting another verification email.",
+          "info"
+        );
+        return;
+      }
+
+      resendButton.disabled = true;
+      resendButton.textContent = "Sending...";
+
+      try {
+        if (user.emailVerified) {
+          showMessage("Your email is already verified.", "success");
+        } else {
+          await sendEmailVerification(user, {
+            url: "https://wisdomdigitalhub.github.io/school-x/login.html",
+            handleCodeInApp: false
+          });
+
+          showMessage(
+            "A new verification email has been sent. Check your inbox and spam folder.",
+            "success"
+          );
+        }
+      } catch (error) {
+        showMessage(explainError(error), "error");
+      } finally {
+        resendButton.disabled = false;
+        resendButton.textContent = "Resend Verification Email";
+      }
+    });
+
+    forgotPassword.addEventListener("click", async (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showMessage(
+          "Enter your email address first, then click Forgot your password again.",
+          "info"
+        );
+        emailInput.focus();
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+
+        showMessage(
+          "If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.",
+          "success"
+        );
+      } catch (error) {
+        showMessage(explainError(error), "error");
+      }
     });
   </script>
-
 </body>
 </html>
