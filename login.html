@@ -245,8 +245,7 @@
       auth,
       signInWithEmailAndPassword,
       sendEmailVerification,
-      sendPasswordResetEmail,
-      signOut
+      sendPasswordResetEmail
     } from "./assets/js/firebase.js";
 
     const loginForm = document.getElementById("loginForm");
@@ -279,11 +278,13 @@
         "auth/operation-not-allowed": "Email and password sign-in is not enabled."
       };
 
-      return errors[error.code] || "Unable to complete your request. Please try again.";
+      return errors[error.code] ||
+        "Unable to complete your request. Please try again.";
     }
 
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+
       clearMessage();
       resendButton.hidden = true;
 
@@ -312,17 +313,24 @@
         }
 
         showMessage(
-          "Sign-in successful! Your email is verified. SCHOOL X will take you to your school workspace once account setup and permissions are ready.",
+          "Login successful! Redirecting you to your SCHOOL X workspace setup...",
           "success"
         );
 
-        // Dashboard access will be added after secure school provisioning.
+        loginButton.textContent = "Redirecting...";
+
+        // Send verified users to school workspace creation.
+        window.location.replace("./create-school.html");
 
       } catch (error) {
         showMessage(explainError(error), "error");
+
       } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Sign In";
+        // Do not re-enable the button while redirecting.
+        if (loginButton.textContent !== "Redirecting...") {
+          loginButton.disabled = false;
+          loginButton.textContent = "Sign In";
+        }
       }
     });
 
