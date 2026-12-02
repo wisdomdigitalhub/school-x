@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCHOOL X - Connection Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #172554;
+      padding: 30px 16px;
+    }
+    main {
+      max-width: 550px;
+      margin: 50px auto;
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #00000012;
+    }
+    h1 { color: #123b75; }
+    #result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #eef2f7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    button {
+      background: #123b75;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SCHOOL X</h1>
+    <h2>Firebase & Firestore Connection Test</h2>
+    <p>This page checks your verified login and the backend connection.</p>
+    <button id="testButton" disabled>Checking sign-in...</button>
+    <div id="result">Waiting for Firebase authentication...</div>
+  </main>
+
+  <script type="module">
+    import {
+      auth,
+      onAuthStateChanged
+    } from "./assets/js/firebase.js";
+
+    import {
+      getIdToken
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const button = document.getElementById("testButton");
+    const result = document.getElementById("result");
+
+    const API_URL = "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+
+    let currentUser = null;
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+
+      if (user) {
+        button.disabled = false;
+        button.textContent = "Test Firestore Connection";
+        result.textContent =
+          "Signed in as: " + user.email +
+          "\nEmail verified: " + user.emailVerified +
+          "\nReady to test the backend.";
+      } else {
+        button.disabled = true;
+        button.textContent = "Sign in required";
+        result.textContent =
+          "No signed-in account found. Please sign in through SCHOOL X first.";
+      }
+    });
+
+    button.addEventListener("click", async () => {
+      if (!currentUser) return;
+
+      button.disabled = true;
+      button.textContent = "Testing...";
+      result.textContent = "Contacting SCHOOL X backend...";
+
+      try {
+        const idToken = await getIdToken(currentUser);
+
+        const response = await fetch(
+          API_URL + "/api/setup/firestore-check",
+          {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + idToken,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+          }
+        );
+
+        const data = await response.json();
+
+        result.textContent =
+          "HTTP Status: " + response.status +
+          "\n\n" + JSON.stringify(data, null, 2);
+
+      } catch (error) {
+        result.textContent =
+          "Connection test failed.\n\n" + error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Test Again";
+      }
+    });
+  </script>
+</body>
+</html>
