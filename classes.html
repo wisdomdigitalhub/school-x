@@ -15,8 +15,10 @@
 @media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:inline-flex}.overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:4}.topbar{padding:0 18px}.content{padding:23px 18px 45px}}
 @media(max-width:560px){.heading{flex-direction:column}.heading h1{font-size:23px}.heading .btn{width:100%}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid,.two-col{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.topbar{height:62px}.crumb{font-size:11px}}
 </style>
+<link rel="stylesheet" href="./assets/css/app.css">
 </head>
 <body>
+<div data-schoolx-shell></div>
 <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar">
   <div class="brand">SCHOOL X<small>SCHOOL MANAGEMENT</small></div>
@@ -205,5 +207,6 @@ $("classSearch").addEventListener("input",renderClasses);$("courseSearch").addEv
 ["refreshClasses","refreshCourses","refreshEnrolments","refreshAssignments"].forEach(id=>$(id).addEventListener("click",loadAll));
 $("menuBtn").addEventListener("click",()=>{$("sidebar").classList.add("open");$("overlay").classList.add("show")});$("overlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("overlay").classList.remove("show")});
 </script>
+<script type="module" src="./assets/js/app-shell.js"></script>
 </body>
 </html>
