@@ -1,0 +1,125 @@
+# SCHOOL X API Documentation
+
+Base URL: `https://school-x-api.wisdomebubedaniel2009.workers.dev`
+
+All protected routes require `Authorization: Bearer <Firebase ID token>`. The Worker checks the Firebase identity and email verification. Requests with JSON bodies must use `Content-Type: application/json`. CORS is restricted in the supplied source to `https://wisdomdigitalhub.github.io`.
+
+## Existing routes confirmed in supplied Worker source
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| GET | `/` | Public | Service metadata |
+| GET | `/health` | Public | Health/version response |
+| GET | `/api/schools` | Verified user | User's active school memberships |
+| POST | `/api/schools/create` | Verified user | Create workspace and owner membership |
+| GET | `/api/schools/setup?schoolId={id}` | School owner/admin | Read school setup |
+| POST | `/api/schools/setup` | School owner/admin | Save school setup |
+| GET | `/api/students?schoolId={id}` | Member roles in student helper | List students |
+| POST | `/api/students` | Owner/admin/registrar | Register student |
+| GET, POST | `/api/classes` | Academic read/write roles | List/create classes |
+| GET, POST | `/api/courses` | Academic read/write roles | List/create courses |
+| GET, POST | `/api/teachers` | Academic read/write roles | List/create teacher records |
+| GET, POST | `/api/course-enrolments` | Academic read/write roles | List/create enrolments |
+| GET, POST | `/api/course-teacher-assignments` | Academic read/write roles | List/create teacher assignments |
+| POST | `/api/setup/firestore-check` | Verified user | Authenticated Firestore connectivity check |
+
+The source uses school-scoped Firestore paths under `schools/{schoolId}/...` and verifies the current user's membership document before school operations. See the Worker source for exact validation and response behavior.
+
+## Added routes in proposed Worker 1.8.0
+
+### GET `/api/modules/{module}?schoolId={schoolId}`
+
+Returns records from an allowlisted collection for the selected school.
+
+Example response:
+```json
+{
+  "success": true,
+  "module": "attendance",
+  "schoolId": "school-id",
+  "count": 0,
+  "records": [],
+  "nextPageToken": null
+}
+```
+
+### POST `/api/modules/{module}`
+
+Request body:
+```json
+{
+  "schoolId": "school-id",
+  "data": {
+    "recordDate": "2026-12-03",
+    "className": "JSS 1",
+    "studentName": "Test Student",
+    "status": "present"
+  }
+}
+```
+
+Success response:
+```json
+{
+  "success": true,
+  "message": "Record created.",
+  "record": {
+    "id": "generated-id",
+    "schoolId": "school-id",
+    "createdByUid": "authenticated-uid",
+    "createdAt": "timestamp",
+    "updatedAt": "timestamp"
+  }
+}
+```
+
+The server rejects fields not listed for the selected module, validates required fields, and uses module-specific role allowlists. The module endpoint supports create/list only; it is not a general arbitrary Firestore proxy.
+
+### Module-to-collection map
+
+| Module key | Firestore subcollection |
+|---|---|
+| admissions | `admissions` |
+| attendance | `attendance` |
+| timetable | `timetable` |
+| examinations | `examinations` |
+| grading | `gradingRules` |
+| results | `results` |
+| report-cards | `reportCards` |
+| promotion | `promotions` |
+| graduation | `graduations` |
+| fees | `feeStructures` |
+| payments | `payments` |
+| expenses | `expenses` |
+| financial-reports | `financialReports` |
+| parents | `parents` |
+| announcements | `announcements` |
+| library | `libraryItems` |
+| transport | `transport` |
+| inventory | `inventory` |
+| staff-attendance | `staffAttendance` |
+| staff | `staff` |
+| school-reports | `schoolReports` |
+| school-settings | `schoolSettings` |
+
+## Error behavior
+
+Common status codes:
+- `200` — successful read
+- `201` — record created
+- `400` — invalid input, missing school ID, or unsupported field
+- `401` — missing/invalid/unverified authentication
+- `403` — school membership or role denied
+- `404` — unknown route/module or missing school
+- `500` — generic server-side failure
+
+The Worker should not return private service-account details. Internal errors are logged server-side; callers receive generic failure messages for unexpected errors.
+
+## Important scope limitations
+
+- A payment record is created with `verificationStatus: pending`. The API rejects attempts to submit another verification status. A payment record is an administrative record only; it is not proof of settlement or verified receipt of funds.
+- Payment gateway callbacks, reconciliation, refunds and webhook signature validation are not implemented by the added module endpoint.
+- Edit, delete, bulk import/export, approval, scheduling and audit-history APIs are not implemented by the generic module endpoint.
+- Parent/student portal routes are not implemented. The UI intentionally displays a disabled state.
+- Financial reports are report-register records only; the endpoint does not calculate verified balances from underlying transactions.
+- The generic endpoint does not replace specialized validation for every school policy or education system.

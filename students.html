@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a35">
@@ -25,12 +25,12 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
   <nav class="nav">
     <a id="workspacesLink" href="dashboard.html">⌂ <span>My Workspaces</span></a>
     <a id="overviewLink" href="school-dashboard.html">▦ <span>School Overview</span></a>
-    <a class="active" href="#" aria-current="page">♙ <span>Students</span></a>
-    <a class="disabled" href="#" aria-disabled="true">♧ <span>Teachers</span></a>
-    <a class="disabled" href="#" aria-disabled="true">▤ <span>Classes & Subjects</span></a>
-    <a class="disabled" href="#" aria-disabled="true">◷ <span>Attendance</span></a>
-    <a class="disabled" href="#" aria-disabled="true">▣ <span>Exams & Results</span></a>
-    <a class="disabled" href="#" aria-disabled="true">₦ <span>Fees & Payments</span></a>
+    <a class="active" href="./students.html" aria-current="page">♙ <span>Students</span></a>
+    <a href="./staff.html">♧ <span>Teachers</span></a>
+    <a href="./classes.html">▤ <span>Classes & Subjects</span></a>
+    <a href="./attendance.html">◷ <span>Attendance</span></a>
+    <a href="./examinations.html">▣ <span>Exams & Results</span></a>
+    <a href="./fees.html">₦ <span>Fees & Payments</span></a>
     <a id="setupLink" href="school-setup.html">⚙ <span>School Profile & Setup</span></a>
   </nav>
   <div class="sidebar-foot">
@@ -226,5 +226,5 @@ $("overlay").addEventListener("click",()=>{$("sidebar").classList.remove("open")
 document.querySelectorAll(".nav .disabled").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
 </script>
 <script type="module" src="./assets/js/app-shell.js"></script>
-</body>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body>
 </html>
