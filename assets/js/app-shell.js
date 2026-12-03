@@ -13,7 +13,7 @@ if (mount) {
         ${current.schoolId ? `<a href="${schoolUrl("school-dashboard.html", current)}">School Overview</a>` : ""}
         <a href="./school-setup.html${current.schoolId ? `?schoolId=${encodeURIComponent(current.schoolId)}&schoolName=${encodeURIComponent(current.schoolName)}` : ""}">School Setup</a>
         <a href="./students.html${current.schoolId ? `?schoolId=${encodeURIComponent(current.schoolId)}&schoolName=${encodeURIComponent(current.schoolName)}` : ""}">Students</a>
-        <a href="#" id="schoolxSignOut">Sign out</a>
+        <button type="button" id="schoolxSignOut" class="nav-signout">Sign out</button>
       </nav>
     </div></header>`;
   document.getElementById("schoolxSignOut")?.addEventListener("click", async e => {
@@ -29,3 +29,5 @@ export function requireVerifiedUser(callback) {
     callback(user);
   });
 }
+
+if ("serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }
