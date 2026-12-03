@@ -42,7 +42,9 @@ uploadBtn.addEventListener("click",async()=>{
   const form=new FormData();form.append("file",file);form.append("api_key",u.apiKey);form.append("timestamp",String(u.timestamp));form.append("signature",u.signature);form.append("folder",u.folder);form.append("public_id",u.publicId);form.append("overwrite","false");form.append("type",u.deliveryType);
   const cloudRes=await fetch(u.uploadUrl,{method:"POST",body:form});let cloudData;try{cloudData=await cloudRes.json();}catch{throw new Error("Cloudinary returned an unreadable response.");}
   if(!cloudRes.ok)throw new Error(cloudData?.error?.message||"Cloudinary upload failed.");
-  if(cloudData.public_id!==u.publicId)throw new Error("Cloudinary returned an unexpected asset ID.");
+  const returnedPublicId=String(cloudData.public_id||"");
+  const returnedAssetName=returnedPublicId.split("/").pop();
+  if(!returnedPublicId||returnedAssetName!==u.publicId)throw new Error("Cloudinary returned an unexpected asset ID.");
   showStatus("Step 3 of 3: asking SCHOOL X to verify the uploaded asset and save its school-scoped metadata…");
   const completed=await apiRequest("/api/media/complete-upload",{user:currentUser,method:"POST",body:{schoolId:school.schoolId,assetType:"school-logo",publicId:cloudData.public_id}});
   preview.src=cloudData.secure_url;preview.style.display="block";
