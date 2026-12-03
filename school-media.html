@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a35">
+<title>School Media Test | SCHOOL X</title><link rel="stylesheet" href="./assets/css/app.css">
+<style>
+.media-wrap{max-width:850px;margin:0 auto}.upload-box{border:1px dashed #9aadc4;border-radius:14px;padding:22px;background:#f8fbff}.preview{display:none;max-width:220px;max-height:160px;object-fit:contain;border:1px solid #dbe4ef;border-radius:10px;padding:8px;background:white}.status{white-space:pre-wrap;overflow-wrap:anywhere}.note{font-size:13px;color:#607086;line-height:1.6}
+</style></head>
+<body><div data-schoolx-shell></div>
+<main class="page"><div class="wrap media-wrap">
+<div class="page-head"><div><div class="eyebrow">SCHOOL WORKSPACE / MEDIA</div><h1 class="h1">School logo upload test</h1><p class="sub">A controlled test of your signed Cloudinary upload and Worker verification workflow.</p></div><a class="btn secondary" id="backLink" href="./school-dashboard.html">Back to overview</a></div>
+<div class="card"><p class="note"><strong>Test only:</strong> Use a temporary logo image. Do not upload student records, personal documents, or staff signatures during this test. Maximum 5 MB; JPG, JPEG, PNG or WebP.</p>
+<div class="field"><label for="logoFile">Choose a temporary school logo</label><input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<div class="actions"><button id="uploadBtn" type="button">Upload and verify</button><button id="resetBtn" type="button" class="secondary">Reset</button></div>
+<div id="status" class="notice" role="status" aria-live="polite"></div><img id="preview" class="preview" alt="Uploaded temporary school logo preview">
+<div id="assetInfo" class="note" style="margin-top:14px"></div></div>
+</div></main>
+<script type="module">
+import {apiRequest} from "./assets/js/api.js";
+import {getSelectedSchool,schoolUrl} from "./assets/js/school-context.js";
+import {requireVerifiedUser} from "./assets/js/app-shell.js";
+const school=getSelectedSchool();
+const fileInput=document.getElementById("logoFile"),uploadBtn=document.getElementById("uploadBtn"),resetBtn=document.getElementById("resetBtn"),statusBox=document.getElementById("status"),preview=document.getElementById("preview"),assetInfo=document.getElementById("assetInfo");
+document.getElementById("backLink").href=schoolUrl("school-dashboard.html",school);
+let currentUser=null;
+function showStatus(message,type="info"){statusBox.textContent=message;statusBox.className=`notice show ${type}`;}
+if(!school.schoolId){location.replace("./dashboard.html");}
+requireVerifiedUser(user=>{currentUser=user;});
+resetBtn.addEventListener("click",()=>{fileInput.value="";preview.removeAttribute("src");preview.style.display="none";assetInfo.textContent="";statusBox.className="notice";uploadBtn.disabled=false;});
+uploadBtn.addEventListener("click",async()=>{
+ const file=fileInput.files?.[0];
+ if(!currentUser){showStatus("Your sign-in session is still loading. Please wait and try again.","error");return;}
+ if(!file){showStatus("Choose an image first.","error");return;}
+ const allowed=["image/jpeg","image/png","image/webp"];
+ if(!allowed.includes(file.type)){showStatus("Unsupported file. Choose JPG, PNG or WebP.","error");return;}
+ if(file.size<=0||file.size>5*1024*1024){showStatus("The image must be smaller than or equal to 5 MB.","error");return;}
+ uploadBtn.disabled=true;showStatus("Step 1 of 3: requesting a secure upload signature…");assetInfo.textContent="";
+ try{
+  const signed=await apiRequest("/api/media/sign-upload",{user:currentUser,method:"POST",body:{schoolId:school.schoolId,assetType:"school-logo"}});
+  const u=signed.upload;if(!u?.uploadUrl||!u?.signature||!u?.publicId)throw new Error("The Worker returned incomplete upload details.");
+  showStatus("Step 2 of 3: uploading the temporary logo to Cloudinary…");
+  const form=new FormData();form.append("file",file);form.append("api_key",u.apiKey);form.append("timestamp",String(u.timestamp));form.append("signature",u.signature);form.append("folder",u.folder);form.append("public_id",u.publicId);form.append("overwrite","false");form.append("type",u.deliveryType);
+  const cloudRes=await fetch(u.uploadUrl,{method:"POST",body:form});let cloudData;try{cloudData=await cloudRes.json();}catch{throw new Error("Cloudinary returned an unreadable response.");}
+  if(!cloudRes.ok)throw new Error(cloudData?.error?.message||"Cloudinary upload failed.");
+  if(cloudData.public_id!==u.publicId)throw new Error("Cloudinary returned an unexpected asset ID.");
+  showStatus("Step 3 of 3: asking SCHOOL X to verify the uploaded asset and save its school-scoped metadata…");
+  const completed=await apiRequest("/api/media/complete-upload",{user:currentUser,method:"POST",body:{schoolId:school.schoolId,assetType:"school-logo",publicId:cloudData.public_id}});
+  preview.src=cloudData.secure_url;preview.style.display="block";
+  const a=completed.asset||{};assetInfo.textContent=`Verified and recorded. Asset ID: ${a.id||"saved"}. School: ${a.schoolId||school.schoolId}. Format: ${a.format||file.type}. Size: ${a.bytes||file.size} bytes.`;
+  showStatus("Success! Cloudinary accepted the image, the Worker verified it, and SCHOOL X saved the asset metadata and audit record.","success");
+ }catch(error){showStatus(`Upload test failed: ${error.message||"Unknown error"}. No further uploads were attempted.`,"error");}
+ finally{uploadBtn.disabled=false;}
+});
+</script></body></html>
