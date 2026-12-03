@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="SCHOOL X Classes and Courses Management">
+<title>Classes & Courses | SCHOOL X</title>
+<style>
+:root{--navy:#071a35;--blue:#1769e0;--pale:#eef4ff;--ink:#17243a;--muted:#6d7b91;--line:#e3e9f2;--green:#138a58;--red:#c43d4b;--amber:#946200}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{font-size:23px;font-weight:850;letter-spacing:.5px;padding:0 12px 5px}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#9eb8df;font-weight:600}.school-label{margin:20px 8px;padding:13px;border:1px solid #294264;border-radius:12px;color:#c8d8ee;font-size:12px}.school-label strong{display:block;color:white;font-size:14px;margin-top:4px;overflow-wrap:anywhere}.nav-title{font-size:10px;color:#8198b8;letter-spacing:1.4px;padding:20px 12px 8px}.nav a{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:9px;color:#c4d2e6;margin:3px 0}.nav a:hover,.nav a.active{background:#17365f;color:white}.nav .disabled{opacity:.42;cursor:not-allowed}.sidebar-foot{margin-top:auto;color:#8ea5c5;font-size:11px;padding:15px 10px}
+.main{margin-left:245px;min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:12px}.user-dot{width:35px;height:35px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:800}.content{max-width:1450px;margin:auto;padding:30px 34px 55px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}.heading h1{margin:0;font-size:27px;letter-spacing:-.7px}.heading p{margin:5px 0 0;color:var(--muted)}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--blue);color:white}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{padding:13px 15px;border-radius:10px;background:#eef5ff;color:#28558e;font-size:12px;margin-bottom:18px}.warning{background:#fff7e6;color:#785400}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #132b4d08}.stat{padding:17px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.panel{padding:21px;margin-bottom:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 15px;color:#52627a;font-weight:700;cursor:pointer}.tab.active{background:#eaf2ff;color:#1457b8;border-color:#c9dcff}.tab-panel{display:none}.tab-panel.active{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel h2{font-size:17px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#42516a}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid #dce4ef;border-radius:8px;padding:10px 11px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus,.filters input:focus,.filters select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}.field small{font-size:10px;color:var(--muted)}.full{grid-column:1/-1}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.filters input{min-width:220px;flex:1}.filters select{width:auto;min-width:160px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #edf0f5;font-size:12px}th{color:#718097;font-size:10px;letter-spacing:.7px;text-transform:uppercase;background:#fafbfd}td strong{font-size:13px}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf4ff;color:#245ca8;font-size:10px;font-weight:700}.empty{text-align:center;padding:30px;color:var(--muted)}.alert{padding:11px 13px;border-radius:8px;margin:10px 0;font-size:12px;display:none}.alert.show{display:block}.alert.error{display:block;background:#fff0f1;color:#a42b39}.alert.success{display:block;background:#eaf8f1;color:#137348}.alert.info{display:block;background:#eef5ff;color:#28558e}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.checkline{display:flex;align-items:center;gap:9px;font-size:12px;margin:5px 0 14px}.checkline input{width:auto}.mobile-menu{display:none}.overlay{display:none}.empty-state{padding:20px;border:1px dashed #d5dfec;border-radius:10px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:inline-flex}.overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:4}.topbar{padding:0 18px}.content{padding:23px 18px 45px}}
+@media(max-width:560px){.heading{flex-direction:column}.heading h1{font-size:23px}.heading .btn{width:100%}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid,.two-col{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.topbar{height:62px}.crumb{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">SCHOOL X<small>SCHOOL MANAGEMENT</small></div>
+  <div class="school-label">CURRENT SCHOOL<strong id="sideSchoolName">Loading school…</strong></div>
+  <div class="nav-title">WORKSPACE</div>
+  <nav class="nav">
+    <a href="dashboard.html">⌂ <span>My Workspaces</span></a>
+    <a id="overviewLink" href="school-dashboard.html">▦ <span>School Overview</span></a>
+    <a id="studentsLink" href="students.html">♙ <span>Students</span></a>
+    <a class="disabled" href="#" aria-disabled="true">♧ <span>Teachers</span></a>
+    <a class="active" href="#" aria-current="page">▤ <span>Classes & Courses</span></a>
+    <a class="disabled" href="#" aria-disabled="true">◷ <span>Attendance</span></a>
+    <a class="disabled" href="#" aria-disabled="true">▣ <span>Exams & Results</span></a>
+    <a class="disabled" href="#" aria-disabled="true">₦ <span>Fees & Payments</span></a>
+    <a id="setupLink" href="school-setup.html">⚙ <span>School Profile & Setup</span></a>
+  </nav>
+  <div class="sidebar-foot">SCHOOL X · Smarter Schools, Simpler Management<br><a href="dashboard.html" style="color:#c4d2e6;text-decoration:underline">Return to My Workspaces</a></div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div class="top-actions"><button class="btn secondary mobile-menu" id="menuBtn" type="button">☰</button><div class="crumb">Workspace / <strong>Classes & Courses</strong></div></div>
+  <div class="top-actions"><span class="muted" id="userEmail" style="font-size:12px"></span><div class="user-dot">SX</div></div>
+</header>
+<div class="content">
+  <div class="heading"><div><h1>Classes & Courses</h1><p>Create school classes, define subjects or courses, assign teachers and enrol students.</p></div></div>
+  <div class="notice" id="schoolNotice">Loading your selected school workspace…</div>
+  <div class="notice warning">Backend connection note: this page is prepared for the Classes & Courses API. The current SCHOOL X Worker must be upgraded with class, course, teacher-assignment and student-enrolment endpoints before these records can be saved. Do not enter real student data until that upgrade is deployed.</div>
+  <div class="stats">
+    <div class="stat"><span>Classes created</span><strong id="classTotal">—</strong></div>
+    <div class="stat"><span>Courses created</span><strong id="courseTotal">—</strong></div>
+    <div class="stat"><span>Student enrolments</span><strong id="enrolTotal">—</strong></div>
+    <div class="stat"><span>Teacher assignments</span><strong id="assignmentTotal">—</strong></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="classes" type="button">Classes / Levels</button>
+    <button class="tab" data-tab="courses" type="button">Courses / Subjects</button>
+    <button class="tab" data-tab="enrolments" type="button">Student Enrolment</button>
+    <button class="tab" data-tab="assignments" type="button">Teacher Assignments</button>
+  </div>
+
+  <section class="tab-panel active" id="tab-classes">
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Create a class or level</h2><p>Examples: JSS 1, SS 2, Grade 5, 100 Level, ND 1.</p></div></div>
+        <div class="alert" id="classAlert"></div>
+        <form id="classForm">
+          <div class="field"><label for="className">Class / level name *</label><input id="className" name="name" required maxlength="80" placeholder="e.g. JSS 1 or 100 Level"></div>
+          <div class="form-grid">
+            <div class="field"><label for="classCode">Class code</label><input id="classCode" name="code" maxlength="30" placeholder="e.g. JSS1"></div>
+            <div class="field"><label for="classType">Education category *</label><select id="classType" name="category" required><option value="">Choose category</option><option value="nursery">Nursery</option><option value="primary">Primary</option><option value="junior_secondary">Junior Secondary</option><option value="senior_secondary">Senior Secondary</option><option value="university">University</option><option value="polytechnic">Polytechnic</option><option value="college">College</option><option value="vocational">Vocational / Training</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="classArm">Arm / group</label><input id="classArm" name="arm" maxlength="40" placeholder="e.g. A, Science"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="classYear">Academic year *</label><input id="classYear" name="academicYear" required maxlength="20" placeholder="e.g. 2026/2027"></div>
+            <div class="field"><label for="classCapacity">Capacity</label><input id="classCapacity" name="capacity" type="number" min="1" max="5000" placeholder="e.g. 40"></div>
+          </div>
+          <div class="field"><label for="classDescription">Description (optional)</label><textarea id="classDescription" name="description" rows="2" maxlength="300" placeholder="Optional notes about this class"></textarea></div>
+          <button class="btn primary" id="saveClass" type="submit">Create Class</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Class directory</h2><p>Classes created for this school and academic year.</p></div><button class="btn secondary" id="refreshClasses" type="button">↻ Refresh</button></div>
+        <div class="filters"><input id="classSearch" type="search" placeholder="Search classes…"></div>
+        <div class="alert" id="classListAlert"></div>
+        <div class="table-wrap"><table><thead><tr><th>Class</th><th>Category</th><th>Arm</th><th>Academic year</th></tr></thead><tbody id="classRows"><tr><td colspan="4" class="empty">Loading classes…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-courses">
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Create a course or subject</h2><p>Attach each subject/course to the correct class or programme.</p></div></div>
+        <div class="alert" id="courseAlert"></div>
+        <form id="courseForm">
+          <div class="field"><label for="courseName">Course / subject name *</label><input id="courseName" name="name" required maxlength="100" placeholder="e.g. Mathematics, Biology, CHM 101"></div>
+          <div class="form-grid">
+            <div class="field"><label for="courseCode">Course code</label><input id="courseCode" name="code" maxlength="30" placeholder="e.g. MTH 101"></div>
+            <div class="field"><label for="courseClass">Belongs to class / level *</label><select id="courseClass" name="classId" required><option value="">Create a class first</option></select></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="courseType">Course type *</label><select id="courseType" name="type" required><option value="core">Core / Compulsory</option><option value="elective">Elective</option><option value="optional">Optional</option><option value="general">General Studies</option></select></div>
+            <div class="field"><label for="courseUnits">Credit units / periods</label><input id="courseUnits" name="units" type="number" min="0" max="30" value="0"></div>
+          </div>
+          <div class="field"><label for="courseDescription">Description (optional)</label><textarea id="courseDescription" name="description" rows="2" maxlength="300"></textarea></div>
+          <button class="btn primary" id="saveCourse" type="submit">Create Course / Subject</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Course directory</h2><p>Courses and subjects connected to classes.</p></div><button class="btn secondary" id="refreshCourses" type="button">↻ Refresh</button></div>
+        <div class="filters"><input id="courseSearch" type="search" placeholder="Search courses…"><select id="courseClassFilter"><option value="">All classes</option></select></div>
+        <div class="alert" id="courseListAlert"></div>
+        <div class="table-wrap"><table><thead><tr><th>Course</th><th>Code</th><th>Class</th><th>Type</th></tr></thead><tbody id="courseRows"><tr><td colspan="4" class="empty">Loading courses…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-enrolments">
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Enrol a student in a course</h2><p>Choose the student's class first, then select a course assigned to that class.</p></div></div>
+        <div class="alert" id="enrolAlert"></div>
+        <form id="enrolForm">
+          <div class="field"><label for="enrolClass">Class / level *</label><select id="enrolClass" required><option value="">Select class</option></select></div>
+          <div class="field"><label for="enrolStudent">Student *</label><select id="enrolStudent" required><option value="">Select class first</option></select></div>
+          <div class="field"><label for="enrolCourse">Course / subject *</label><select id="enrolCourse" required><option value="">Select class first</option></select></div>
+          <div class="field"><label for="enrolYear">Academic year *</label><input id="enrolYear" required maxlength="20" placeholder="e.g. 2026/2027"></div>
+          <button class="btn primary" id="saveEnrolment" type="submit">Enrol Student in Course</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Course enrolment records</h2><p>See which students are registered for each course.</p></div><button class="btn secondary" id="refreshEnrolments" type="button">↻ Refresh</button></div>
+        <div class="filters"><input id="enrolSearch" type="search" placeholder="Search student or course…"></div>
+        <div class="alert" id="enrolListAlert"></div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Course</th><th>Academic year</th></tr></thead><tbody id="enrolRows"><tr><td colspan="4" class="empty">Loading enrolments…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-assignments">
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Assign a teacher to a course</h2><p>Only the assigned teacher should be allowed to submit grades for that course.</p></div></div>
+        <div class="alert" id="assignAlert"></div>
+        <form id="assignForm">
+          <div class="field"><label for="assignClass">Class / level *</label><select id="assignClass" required><option value="">Select class</option></select></div>
+          <div class="field"><label for="assignCourse">Course / subject *</label><select id="assignCourse" required><option value="">Select class first</option></select></div>
+          <div class="field"><label for="assignTeacher">Teacher *</label><select id="assignTeacher" required><option value="">Teacher directory API not connected</option></select><small>Teachers must first be registered in Teacher Management.</small></div>
+          <div class="field"><label for="assignYear">Academic year *</label><input id="assignYear" required maxlength="20" placeholder="e.g. 2026/2027"></div>
+          <button class="btn primary" id="saveAssignment" type="submit">Assign Teacher to Course</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Teacher-course assignments</h2><p>Review who is responsible for each course.</p></div><button class="btn secondary" id="refreshAssignments" type="button">↻ Refresh</button></div>
+        <div class="alert" id="assignListAlert"></div>
+        <div class="table-wrap"><table><thead><tr><th>Course</th><th>Class</th><th>Teacher</th><th>Academic year</th></tr></thead><tbody id="assignmentRows"><tr><td colspan="4" class="empty">Loading assignments…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </section>
+  <div class="notice" style="margin-top:18px"><strong>How grades and parent access will work:</strong> after Classes, Courses and Teachers are connected, we will build Results Management. A teacher can enter marks only for courses assigned to them and students enrolled in those courses. School staff can review/approve results before publication. Students will see only their own published results; each parent account will be securely linked to their child and will see only that child's published results.</div>
+</div>
+</div>
+<script type="module">
+import { auth, onAuthStateChanged } from "./assets/js/firebase.js";
+
+const API = "https://school-x-api.wisdomebubedaniel2009.workers.dev";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let schoolId = params.get("schoolId") || sessionStorage.getItem("schoolXSelectedSchoolId") || "";
+let schoolName = params.get("schoolName") || sessionStorage.getItem("schoolXSelectedSchoolName") || "";
+let currentUser = null, classes = [], courses = [], students = [], teachers = [], enrolments = [], assignments = [];
+
+function withSchool(page){const u=new URL(page,location.href);if(schoolId)u.searchParams.set("schoolId",schoolId);if(schoolName)u.searchParams.set("schoolName",schoolName);return u.pathname.split("/").pop()+u.search}
+$("overviewLink").href=withSchool("school-dashboard.html");
+$("studentsLink").href=withSchool("students.html");
+$("setupLink").href=withSchool("school-setup.html");
+$("sideSchoolName").textContent=schoolName||"Selected school";
+function show(id,msg,type="error"){const e=$(id);e.textContent=msg;e.className="alert show "+type}
+function clear(id){const e=$(id);e.textContent="";e.className="alert"}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function nameOf(s){return [s.firstName,s.middleName,s.lastName].filter(Boolean).join(" ")||s.name||s.fullName||"Unnamed"}
+async function api(path,options={}){if(!currentUser)throw new Error("Please sign in again.");const token=await currentUser.getIdToken();const res=await fetch(API+path,{...options,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,...(options.headers||{})}});const data=await res.json().catch(()=>({}));if(!res.ok||data.success===false)throw new Error(data.message||data.error||`Request failed (${res.status})`);return data}
+function rows(data,key){if(Array.isArray(data))return data;if(Array.isArray(data[key]))return data[key];if(Array.isArray(data.data))return data.data;if(data.data&&Array.isArray(data.data[key]))return data.data[key];return []}
+function className(id){return classes.find(c=>c.id===id||c.classId===id)?.name||"—"}
+function courseName(id){return courses.find(c=>c.id===id||c.courseId===id)?.name||"—"}
+function setOptions(id,items,placeholder,labelFn){$(id).innerHTML=`<option value="">${esc(placeholder)}</option>`+items.map(x=>`<option value="${esc(x.id||x.classId||x.courseId||x.uid)}">${esc(labelFn(x))}</option>`).join("")}
+function updateStats(){$("classTotal").textContent=classes.length;$("courseTotal").textContent=courses.length;$("enrolTotal").textContent=enrolments.length;$("assignmentTotal").textContent=assignments.length}
+function renderClasses(){const q=$("classSearch").value.toLowerCase();const list=classes.filter(c=>[c.name,c.code,c.category,c.arm,c.academicYear].join(" ").toLowerCase().includes(q));$("classRows").innerHTML=list.length?list.map(c=>`<tr><td><strong>${esc(c.name||"—")}</strong>${c.code?`<br><span class="muted">${esc(c.code)}</span>`:""}</td><td>${esc((c.category||"").replaceAll("_"," "))}</td><td>${esc(c.arm||"—")}</td><td>${esc(c.academicYear||"—")}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">${classes.length?"No matching classes.":"No classes have been created yet."}</td></tr>`}
+function renderCourses(){const q=$("courseSearch").value.toLowerCase(),filter=$("courseClassFilter").value;const list=courses.filter(c=>[c.name,c.code,c.type,className(c.classId)].join(" ").toLowerCase().includes(q)&&(!filter||c.classId===filter));$("courseRows").innerHTML=list.length?list.map(c=>`<tr><td><strong>${esc(c.name||"—")}</strong></td><td>${esc(c.code||"—")}</td><td>${esc(className(c.classId))}</td><td><span class="pill">${esc(c.type||"core")}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty">${courses.length?"No matching courses.":"No courses have been created yet."}</td></tr>`}
+function renderEnrolments(){const q=$("enrolSearch").value.toLowerCase();const list=enrolments.filter(e=>[e.studentName,e.courseName,e.className,e.academicYear].join(" ").toLowerCase().includes(q));$("enrolRows").innerHTML=list.length?list.map(e=>`<tr><td><strong>${esc(e.studentName||"—")}</strong></td><td>${esc(e.className||className(e.classId))}</td><td>${esc(e.courseName||courseName(e.courseId))}</td><td>${esc(e.academicYear||"—")}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No course enrolments found.</td></tr>`}
+function renderAssignments(){$("assignmentRows").innerHTML=assignments.length?assignments.map(a=>`<tr><td><strong>${esc(a.courseName||courseName(a.courseId))}</strong></td><td>${esc(a.className||className(a.classId))}</td><td>${esc(a.teacherName||"Teacher")}</td><td>${esc(a.academicYear||"—")}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No teacher-course assignments found.</td></tr>`}
+function refreshSelects(){setOptions("courseClass",classes,"Select class",c=>`${c.name}${c.arm?" · "+c.arm:""}`);setOptions("courseClassFilter",classes,"All classes",c=>c.name);setOptions("enrolClass",classes,"Select class",c=>`${c.name}${c.arm?" · "+c.arm:""}`);setOptions("assignClass",classes,"Select class",c=>`${c.name}${c.arm?" · "+c.arm:""}`);filterCourses("enrolClass","enrolCourse");filterCourses("assignClass","assignCourse");setOptions("enrolStudent",students,"Select student",s=>`${nameOf(s)}${s.admissionNumber?" · "+s.admissionNumber:""}`);setOptions("assignTeacher",teachers,"Teacher directory unavailable",t=>nameOf(t))}
+function filterCourses(classSelect,courseSelect){const id=$(classSelect).value;const list=courses.filter(c=>c.classId===id);setOptions(courseSelect,list,id?"Select course":"Select class first",c=>`${c.name}${c.code?" · "+c.code:""}`)}
+async function loadAll(){for(const id of ["classListAlert","courseListAlert","enrolListAlert","assignListAlert"])clear(id);const specs=[["/api/classes?schoolId="+encodeURIComponent(schoolId),"classes"],["/api/courses?schoolId="+encodeURIComponent(schoolId),"courses"],["/api/students?schoolId="+encodeURIComponent(schoolId),"students"],["/api/teachers?schoolId="+encodeURIComponent(schoolId),"teachers"],["/api/course-enrolments?schoolId="+encodeURIComponent(schoolId),"enrolments"],["/api/course-teacher-assignments?schoolId="+encodeURIComponent(schoolId),"assignments"]];const results=await Promise.allSettled(specs.map(([url])=>api(url)));const targets=[classes,courses,students,teachers,enrolments,assignments];const keys=["classes","courses","students","teachers","enrolments","assignments"];results.forEach((r,i)=>{targets[i].length=0;if(r.status==="fulfilled")targets[i].push(...rows(r.value,keys[i]));else{const alertId=["classListAlert","courseListAlert",null,null,"enrolListAlert","assignListAlert"][i];if(alertId)show(alertId,r.reason.message+" (The corresponding Worker route may not be deployed yet.)")}});updateStats();refreshSelects();renderClasses();renderCourses();renderEnrolments();renderAssignments();if(results[0].status==="rejected"||results[1].status==="rejected")show("classListAlert","Classes & Courses API is not ready on the Worker yet. Deploy the backend routes before expecting records to save.","info")}
+async function submitForm(formId,buttonId,alertId,endpoint,successText,extra={}){clear(alertId);const form=$(formId);const data=Object.fromEntries(new FormData(form).entries());Object.assign(data,extra);data.schoolId=schoolId;const button=$(buttonId);button.disabled=true;const old=button.textContent;button.textContent="Saving…";try{await api(endpoint,{method:"POST",body:JSON.stringify(data)});show(alertId,successText,"success");form.reset();await loadAll()}catch(e){show(alertId,e.message+" The required API route must exist on the SCHOOL X Worker for this action to work.")}finally{button.disabled=false;button.textContent=old}}
+onAuthStateChanged(auth,user=>{if(!user){location.replace("login.html");return}currentUser=user;init()});
+async function init(){ $("userEmail").textContent=currentUser.email||"";if(!currentUser.emailVerified){location.replace("login.html");return}if(!schoolId){$("schoolNotice").textContent="No school selected. Return to My Workspaces and open a school first.";document.querySelectorAll("form button").forEach(b=>b.disabled=true);return}sessionStorage.setItem("schoolXSelectedSchoolId",schoolId);if(schoolName)sessionStorage.setItem("schoolXSelectedSchoolName",schoolName);$("sideSchoolName").textContent=schoolName||"Selected school";$("schoolNotice").textContent=`Managing classes and courses for ${schoolName||"your selected school"}. All records must remain inside this school's workspace.`;await loadAll()}
+$("classForm").addEventListener("submit",e=>{e.preventDefault();submitForm("classForm","saveClass","classAlert","/api/classes","Class created successfully.")});
+$("courseForm").addEventListener("submit",e=>{e.preventDefault();submitForm("courseForm","saveCourse","courseAlert","/api/courses","Course created successfully.")});
+$("enrolForm").addEventListener("submit",e=>{e.preventDefault();const student=students.find(s=>(s.id||s.studentId)=== $("enrolStudent").value);const course=courses.find(c=>(c.id||c.courseId)===$("enrolCourse").value);submitForm("enrolForm","saveEnrolment","enrolAlert","/api/course-enrolments","Student enrolled in course successfully.",{studentId:$("enrolStudent").value,studentName:student?nameOf(student):"",courseId:$("enrolCourse").value,courseName:course?.name||"",classId:$("enrolClass").value})});
+$("assignForm").addEventListener("submit",e=>{e.preventDefault();const teacher=teachers.find(t=>(t.id||t.uid)===$("assignTeacher").value);const course=courses.find(c=>(c.id||c.courseId)===$("assignCourse").value);submitForm("assignForm","saveAssignment","assignAlert","/api/course-teacher-assignments","Teacher assigned to course successfully.",{teacherId:$("assignTeacher").value,teacherName:teacher?nameOf(teacher):"",courseId:$("assignCourse").value,courseName:course?.name||"",classId:$("assignClass").value})});
+$("enrolClass").addEventListener("change",()=>{filterCourses("enrolClass","enrolCourse");const selectedClass=classes.find(c=>(c.id||c.classId)===$("enrolClass").value);const list=students.filter(s=>!s.classId||s.classId===$("enrolClass").value||s.className===selectedClass?.name);setOptions("enrolStudent",list,"Select student",s=>`${nameOf(s)}${s.admissionNumber?" · "+s.admissionNumber:""}`)});
+$("assignClass").addEventListener("change",()=>filterCourses("assignClass","assignCourse"));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id==="tab-"+b.dataset.tab))}));
+$("classSearch").addEventListener("input",renderClasses);$("courseSearch").addEventListener("input",renderCourses);$("courseClassFilter").addEventListener("change",renderCourses);$("enrolSearch").addEventListener("input",renderEnrolments);
+["refreshClasses","refreshCourses","refreshEnrolments","refreshAssignments"].forEach(id=>$(id).addEventListener("click",loadAll));
+$("menuBtn").addEventListener("click",()=>{$("sidebar").classList.add("open");$("overlay").classList.add("show")});$("overlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("overlay").classList.remove("show")});
+</script>
+</body>
+</html>
