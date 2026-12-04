@@ -133,3 +133,39 @@ The Worker should not return private service-account details. Internal errors ar
 - Generic module endpoints currently return `403 TEACHER_SCOPE_RESTRICTED` for teacher-role accounts until module-specific assignment filtering is implemented. This is intentional and prevents school-wide data exposure.
 - Assignment names and class/course labels are taken from saved teacher/course/class records by the Worker.
 - Worker health reports version `1.10.0` and `teacherEmailIdentityScope: available`.
+
+
+## Universal login — Worker 1.11.0
+
+### POST `/api/auth/school-id-login` — Public credential exchange
+
+Request:
+```json
+{
+  "identifier": "SCHOOL-AB12",
+  "password": "user-entered-password"
+}
+```
+
+The Worker:
+1. Normalizes the School ID (uppercase, removes spaces).
+2. Reads the private `schoolLoginIds/{NORMALIZED_SCHOOL_ID}` index.
+3. Confirms the mapped school is active and the mapped user has an active school membership.
+4. Verifies the password with Firebase Identity Toolkit using the mapped email.
+5. Requires the Firebase account to be email-verified and the returned Firebase UID to match the index.
+6. Issues a short-lived Firebase custom token for the same UID.
+
+Success:
+```json
+{
+  "success": true,
+  "customToken": "short-lived-firebase-custom-token"
+}
+```
+
+The browser exchanges this token using Firebase `signInWithCustomToken`. The School ID index must never be readable or writable by browser clients.
+
+Required private index:
+`schoolLoginIds/{NORMALIZED_SCHOOL_ID}` with fields `uid`, `email`, `schoolId`, and `status: "active"`.
+
+**Provisioning limitation:** Worker 1.11.0 adds the sign-in endpoint but does not yet create the index or provision teacher, parent, or student Firebase Auth accounts. Those account-provisioning and first-login password-change workflows remain a separate required implementation phase.

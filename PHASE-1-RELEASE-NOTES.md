@@ -44,3 +44,12 @@ Do not test teacher restrictions using the school owner's account; the owner has
 - The release preserves the existing API routes and Cloudinary upload functions from the supplied Worker source.
 - Static code review confirms the teacher scope is derived from the verified account email and saved school assignment records.
 - Live Firebase/Firestore integration was not run from this build environment. Deploy and test using the checklist above before treating this version as production verified.
+
+
+## Universal login foundation — 1.11.0
+
+- Login page accepts email address or school-issued ID.
+- Added protected-by-password School ID credential exchange through the Cloudflare Worker and Firebase Identity Toolkit.
+- Added short-lived Firebase custom-token exchange for School ID sign-in.
+- School ID lookup uses a private Firestore index and verifies active school + active membership before authenticating.
+- This release does not yet provision staff/parent/student accounts, generate temporary passwords, enforce first-login password changes, or implement admin-assisted resets. See `UNIVERSAL-LOGIN-PHASE-1.11.0.md`.
