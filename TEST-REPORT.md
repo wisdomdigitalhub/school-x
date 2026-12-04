@@ -1,70 +1,37 @@
-# SCHOOL X Test Report
+# SCHOOL X v1.12.0 — Test Report
 
-Review date: 2026-12-03
+## Source package
+Latest uploaded source: `school-x-main (6).zip`  
+Original archive integrity: PASS (`ZipFile.testzip()` returned no errors).
 
-## Source artifacts received
-
-- `school-x-main (2).zip` — 23 ZIP entries, 12 HTML pages and shared assets.
-- `Pasted text(5).txt` — 54,568-character Cloudflare Worker source.
-
-## Checks performed
-
-| Check | Result | Notes |
+## Static checks completed for regenerated package
+| Check | Result | Details |
 |---|---|---|
-| ZIP opened and enumerated | PASS | 23 entries; original project extracted for inspection |
-| Worker JavaScript syntax | PASS | Node syntax checker accepted proposed `worker.js` |
-| Duplicate HTML IDs | PASS | No duplicate IDs found in original HTML files |
-| Worker live health | PASS | Live endpoint returned healthy, version 1.7.0 |
-| Worker route/source inspection | PASS | Existing routes listed in API documentation |
-| New Worker source syntax | PASS | Proposed version 1.8.0 syntax checked; this is a source check, not a deployed runtime test |
-| Frontend internal link audit | PASS (static) | 38 HTML pages; all local href/src targets resolve; no duplicate IDs or placeholder `href="#"` links |
-| Browser rendering/responsive test | Not performed | No interactive browser session available |
-| Authenticated live API tests | Not performed | No user ID token or test account access supplied |
-| Cross-tenant attack tests | Not performed | Must be run after Worker deployment using controlled test accounts |
-| Firestore read/write integration | Not performed | Must be validated after deployment |
-| Payment gateway verification | Not implemented | No provider credentials/integration supplied |
-| Parent/student portal authorization | Not implemented | UI remains disabled |
-| PWA install test | Not performed | Requires deployed HTTPS browser validation |
+| ZIP extraction | PASS | Source extracted successfully |
+| JavaScript syntax | PASS | 10 JavaScript files passed Node syntax checks |
+| HTML parsing | PASS | 46 HTML pages parsed |
+| Duplicate HTML IDs | PASS | No duplicate IDs detected |
+| Local href/src targets | PASS | No missing local targets detected |
+| Module page configuration | PASS | Module page JSON configurations parse |
+| Module field allowlists | PASS | Page fields match Worker module schemas; teacher directory uses its dedicated API |
+| Worker release version | PASS (source) | Source declares API version 1.12.0 |
+| Worker text copy | PASS | `.js` and `.txt` copies generated from same source |
 
-## Confirmed live evidence
+## Checks not performed
+- No live Cloudflare deployment or health check was performed.
+- No authenticated Firebase/Firestore integration test was performed.
+- No email activation/credential delivery was tested.
+- No payment gateway, bank settlement or receipt verification was tested.
+- No live parent/student account linking or portal test was performed.
+- No cross-tenant penetration test was performed.
+- No browser-based responsive rendering test was performed.
+- No CBT, payroll, report-card publishing or financial reconciliation end-to-end test was performed.
 
-The public Worker health endpoint returned:
-- `success: true`
-- `service: SCHOOL X API`
-- `status: healthy`
-- `version: 1.7.0`
-- Firebase identity verification: configured
-- Firestore connection test: available
-- School workspace creation, directory, setup and student management: reported available
+## Important result
+**Static package checks passed; production acceptance has not been achieved.**
 
-The health endpoint's service flags do not prove every route's end-to-end functionality.
+The new pages for schemes of work, lesson plans, CBT examination bank, gate management, staff leave, payroll and website settings are authenticated, school-scoped record registers. They are not complete workflow engines.
 
-## Important code observations
+The parent/student portals, automatic account provisioning, email delivery, fee assignment, payment verification, receipt allocation, report-card approval/signature snapshots, CBT delivery, payroll calculations and configurable page/action permissions remain incomplete. See `MASTER-SCHOOL-X-SPECIFICATION.md`.
 
-1. The original ZIP has only the workspace, setup, student and class/course pages. Many dashboard links pointed to a generic inactive `module.html`.
-2. The supplied Worker source has concrete workspace, setup, student and academic routes.
-3. The proposed Worker 1.8.0 adds a generic allowlisted create/list API for additional modules. It has not been deployed or live-tested.
-4. The new generic module interface supports basic record creation and listing only. It does not complete all of the detailed workflows in the master specification.
-5. Parent and student portals remain disabled rather than risking cross-student data exposure.
-6. Payment records do not validate bank transfers or gateway settlement.
-7. The supplied Worker has no demonstrated comprehensive rate limiting or complete audit log implementation.
-8. The original README said no Worker source had been supplied; this was updated because a separate Worker source file was received in this conversation.
-
-## Required before production
-
-- Review and deploy Worker 1.8.0 through the existing Cloudflare Dashboard.
-- Verify health reports 1.8.0 after deployment.
-- Test authenticated and unauthorized requests.
-- Test tenant isolation using two separate schools and users.
-- Confirm roles stored in Firestore match the role allowlists.
-- Test workspace creation and existing workspace directory.
-- Test student/class/course operations with non-sensitive records.
-- Complete module-specific edit/delete/approval workflows.
-- Implement and test secure guardian/student identity linking.
-- Implement audited payment verification and financial calculations.
-- Test mobile/desktop rendering and PWA installation.
-- Run full end-to-end acceptance testing before production use.
-
-## Overall assessment
-
-**Development package prepared; production acceptance not achieved.** The source and UI have been expanded, but this build must not be described as a fully operational school-management system until the pending deployment, security, integration and workflow tests pass.
+Do not use this package as the sole system of record for live student or financial operations until the outstanding workflows are implemented and tested.
