@@ -31,10 +31,11 @@ function makeField(name) {
   input.id = lab.htmlFor;
   input.name = name;
   input.type = ["amount","maximumScore","score","minimumScore","gradePoint","copies","availableCopies","capacity","quantity","reorderLevel"].includes(name) ? "number" :
-    ["recordDate","applicationDate","startDate","endDate","dueDate","paymentDate","expenseDate","completionDate","employmentDate","periodStart","periodEnd","publishDate"].includes(name) ? "date" : "text";
+    ["recordDate","applicationDate","startDate","endDate","dueDate","paymentDate","expenseDate","completionDate","employmentDate","periodStart","periodEnd","publishDate"].includes(name) ? "date" :
+    name === "email" ? "email" : "text";
   if (input.type === "number") { input.min = "0"; input.step = "any"; }
   if (["message","description","notes","remarks","teacherRemark","principalRemark","address","settingValue"].includes(name)) input.placeholder = `Enter ${humanize(name).toLowerCase()}`;
-  if (["applicantName","applicationNumber","name","recordDate","studentName","title","fullName","firstName","lastName","description","itemName","settingName"].includes(name)) input.required = true;
+  if (["applicantName","applicationNumber","name","recordDate","studentName","title","fullName","firstName","lastName","description","itemName","settingName"].includes(name) || (config.requiredFields || []).includes(name)) input.required = true;
   wrap.append(lab,input);
   return wrap;
 }
