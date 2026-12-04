@@ -123,3 +123,13 @@ The Worker should not return private service-account details. Internal errors ar
 - Parent/student portal routes are not implemented. The UI intentionally displays a disabled state.
 - Financial reports are report-register records only; the endpoint does not calculate verified balances from underlying transactions.
 - The generic endpoint does not replace specialized validation for every school policy or education system.
+
+## Worker 1.10.0 — teacher identity and assignment scope
+
+- Teacher directory email is required and must be a valid unique active email address within the school.
+- Teacher login identity is matched using the verified Firebase account email. A browser-provided teacher ID is not accepted as proof of identity.
+- Teacher academic list responses are scoped to the teacher's active assignments.
+- Teacher student roster reads are restricted to assigned classes.
+- Generic module endpoints currently return `403 TEACHER_SCOPE_RESTRICTED` for teacher-role accounts until module-specific assignment filtering is implemented. This is intentional and prevents school-wide data exposure.
+- Assignment names and class/course labels are taken from saved teacher/course/class records by the Worker.
+- Worker health reports version `1.10.0` and `teacherEmailIdentityScope: available`.
