@@ -1,0 +1,31 @@
+SCHOOL X Worker v1.13.2 — Email test endpoint
+
+WHAT CHANGED
+- Builds on the corrected v1.13.1 source.
+- Adds POST /api/email/test.
+- Requires a verified Firebase login and an active school_owner or school_admin membership for the schoolId in the request.
+- The recipient is fixed by the Cloudflare Worker secret RESEND_TEST_EMAIL. The browser cannot provide an arbitrary recipient.
+- Does not create accounts or modify school/student records.
+
+CLOUDFLARE SETUP
+1. Open Cloudflare Dashboard → Workers & Pages → school-x-api → Settings → Variables and Secrets.
+2. Add RESEND_TEST_EMAIL as a Secret. Its value must be the email address registered with your Resend account.
+3. Keep RESEND_API_KEY and EMAIL_FROM as existing secrets/variables. For the restricted Resend test sender, EMAIL_FROM may remain:
+   SCHOOL X <onboarding@resend.dev>
+4. Deploy the v1.13.2 Worker source.
+
+REQUEST
+POST https://school-x-api.wisdomebubedaniel2009.workers.dev/api/email/test
+Headers:
+  Content-Type: application/json
+  Authorization: Bearer <current Firebase ID token>
+Body:
+  {"schoolId":"<your active school ID>"}
+
+The endpoint is intended to be called by the logged-in SCHOOL X application. It does not accept a recipient address in the request body.
+
+IMPORTANT
+- The logged-in account must be verified and have active school_owner or school_admin membership for the supplied school.
+- RESEND_TEST_EMAIL must be the Resend account owner's email when using onboarding@resend.dev.
+- A success response means Resend accepted the message; check the Resend dashboard and inbox for actual delivery.
+- This source has not been deployed or live-tested against your Cloudflare/Firebase/Resend accounts.

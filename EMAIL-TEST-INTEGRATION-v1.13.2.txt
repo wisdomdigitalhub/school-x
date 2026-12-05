@@ -1,0 +1,24 @@
+SCHOOL X Email Test Integration — v1.13.2
+
+The school overview dashboard now includes a "Send test email" control.
+It calls POST /api/email/test using the signed-in Firebase ID token and selected school ID.
+
+REQUIRED BACKEND
+Deploy SCHOOL-X-Worker-v1.13.2.js to the existing Cloudflare Worker named school-x-api.
+The dashboard button will not work with older Worker versions.
+
+REQUIRED CLOUDFLARE SETTINGS
+- RESEND_API_KEY: existing Resend API key (secret)
+- EMAIL_FROM: existing sender setting, e.g. SCHOOL X <onboarding@resend.dev> for restricted testing
+- RESEND_TEST_EMAIL: Resend account owner's email address (secret)
+
+The endpoint authorizes only verified users with active school_owner or school_admin membership in the selected school. It does not accept a recipient from the browser.
+
+DEPLOYMENT ORDER
+1. Configure RESEND_TEST_EMAIL in Cloudflare Worker secrets.
+2. Deploy SCHOOL-X-Worker-v1.13.2.js.
+3. Publish the website files to GitHub Pages.
+4. Sign in with the account that owns the school, open the school workspace, and select "Send test email".
+
+A successful API response means Resending accepted the message. Confirm delivery in Resend Emails and in the configured inbox.
+This package has not been deployed or live-tested against the user's accounts.
