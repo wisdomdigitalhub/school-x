@@ -61,13 +61,19 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
         <div class="field"><label for="middleName">Middle name</label><input id="middleName" name="middleName" maxlength="60"></div>
         <div class="field"><label for="lastName">Last name *</label><input id="lastName" name="lastName" required maxlength="60" autocomplete="family-name"></div>
         <div class="field"><label for="gender">Gender *</label><select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-        <div class="field"><label for="dateOfBirth">Date of birth</label><input id="dateOfBirth" name="dateOfBirth" type="date"></div>
+        <div class="field"><label for="dateOfBirth">Date of birth *</label><input id="dateOfBirth" name="dateOfBirth" type="date" required></div>
         <div class="field"><label for="admissionDate">Admission date</label><input id="admissionDate" name="admissionDate" type="date"></div>
         <div class="field"><label for="className">Class / Level *</label><input id="className" name="className" required maxlength="80" placeholder="e.g. JSS 1, Grade 4, 100 Level"></div>
         <div class="field"><label for="section">Arm / Section</label><input id="section" name="section" maxlength="50" placeholder="e.g. A, Science"></div>
+        <div class="field"><label for="studentEmail">Student email address *</label><input id="studentEmail" name="studentEmail" type="email" required maxlength="120" autocomplete="email"><small class="muted">Must be different from the parent/guardian email.</small></div>
         <div class="field"><label for="guardianName">Parent / Guardian name *</label><input id="guardianName" name="guardianName" required maxlength="100"></div>
         <div class="field"><label for="guardianPhone">Guardian phone *</label><input id="guardianPhone" name="guardianPhone" required type="tel" maxlength="30" placeholder="+234…"></div>
-        <div class="field"><label for="guardianEmail">Guardian email</label><input id="guardianEmail" name="guardianEmail" type="email" maxlength="120"></div>
+        <div class="field"><label for="guardianEmail">Parent / Guardian email address *</label><input id="guardianEmail" name="guardianEmail" type="email" required maxlength="120" autocomplete="email"></div>
+        <div class="field"><label for="relationship">Relationship to student</label><select id="relationship" name="relationship"><option value="Parent/Guardian">Parent / Guardian</option><option value="Mother">Mother</option><option value="Father">Father</option><option value="Legal Guardian">Legal Guardian</option><option value="Other">Other</option></select></div>
+        <div class="field"><label for="secondGuardianName">Second parent / guardian name</label><input id="secondGuardianName" name="secondGuardianName" maxlength="150"></div>
+        <div class="field"><label for="secondGuardianPhone">Second parent / guardian phone</label><input id="secondGuardianPhone" name="secondGuardianPhone" type="tel" maxlength="30"></div>
+        <div class="field"><label for="secondGuardianEmail">Second parent / guardian email</label><input id="secondGuardianEmail" name="secondGuardianEmail" type="email" maxlength="120"></div>
+        <div class="field"><label for="secondGuardianRelationship">Second guardian relationship</label><select id="secondGuardianRelationship" name="secondGuardianRelationship"><option value="Parent/Guardian">Parent / Guardian</option><option value="Mother">Mother</option><option value="Father">Father</option><option value="Legal Guardian">Legal Guardian</option><option value="Other">Other</option></select></div>
         <div class="field full"><label for="address">Residential address</label><textarea id="address" name="address" rows="2" maxlength="300"></textarea></div>
       </div>
       <button class="btn primary" id="saveStudent" type="submit">Save Student Record</button>
@@ -201,6 +207,18 @@ $("studentForm").addEventListener("submit", async event => {
   const form = new FormData(studentForm);
   const payload = Object.fromEntries(form.entries());
   payload.schoolId = schoolId;
+  const studentEmail = String(payload.studentEmail || "").trim().toLowerCase();
+  const guardianEmail = String(payload.guardianEmail || "").trim().toLowerCase();
+  const secondGuardianEmail = String(payload.secondGuardianEmail || "").trim().toLowerCase();
+  if (studentEmail && guardianEmail && studentEmail === guardianEmail) {
+    return alertBox("formAlert", "The student's email and the first parent's/guardian's email must be different.");
+  }
+  if (secondGuardianEmail && (secondGuardianEmail === studentEmail || secondGuardianEmail === guardianEmail)) {
+    return alertBox("formAlert", "Each student and guardian must use a different email address.");
+  }
+  if ((payload.secondGuardianName || payload.secondGuardianPhone) && !secondGuardianEmail) {
+    return alertBox("formAlert", "Enter the second guardian's email when adding their name or phone number.");
+  }
   $("saveStudent").disabled = true; $("saveStudent").textContent = "Saving…";
   try {
     await api("/api/students", {method:"POST", body:JSON.stringify(payload)});
