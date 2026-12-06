@@ -121,38 +121,54 @@ function getPortalDestination(role) {
   return "school-dashboard.html";
 }
 
+
 async function finishLogin(user) {
-  show("Signed in. Checking your school access…");
+  show("Signed in. Checking your school access…", "success");
 
   const data = await apiRequest("/api/schools", { user });
-
   const schools = Array.isArray(data.schools)
     ? data.schools
     : [];
 
   if (schools.length === 0) {
-    show(
-      "Your account is authenticated, but no active school membership is linked yet. Please contact your school administrator.",
-      "error"
-    );
-
-    setLoading(false);
+    // New verified account: continue to the workspace selection page.
+    location.replace("./dashboard.html");
     return;
   }
 
   if (schools.length > 1) {
+    // Let the user choose which school to open.
     location.replace("./dashboard.html");
     return;
   }
 
   const school = schools[0];
 
-  saveSelectedSchool(school);
+  if (!school.schoolId) {
+    throw new Error(
+      "Your school membership is incomplete. Please contact support."
+    );
+  }
+
+  sessionStorage.setItem(
+    "schoolXSelectedSchoolId",
+    school.schoolId
+  );
+
+  sessionStorage.setItem(
+    "schoolXSelectedSchoolName",
+    school.schoolName || "My School"
+  );
 
   const destination = getPortalDestination(school.role);
 
-  location.replace(schoolUrl(destination, school));
+  location.replace(
+    destination +
+    "?schoolId=" +
+    encodeURIComponent(school.schoolId)
+  );
 }
+
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
