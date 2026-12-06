@@ -72,32 +72,32 @@ export function requireAuthenticatedUser(callback) {
   });
 }
 
+
 export function requireVerifiedUser(callback) {
-  return onAuthStateChanged(auth, async user => {
+  let redirecting = false;
+
+  return onAuthStateChanged(auth, async (user) => {
+    if (redirecting) return;
+
     if (!user) {
       location.replace("./login.html");
       return;
     }
 
-    try {
-      await user.reload();
-
-      if (!user.emailVerified) {
-        await signOut(auth);
-        location.replace("./login.html?verify=1");
-        return;
-      }
-
-      callback(user);
-    } catch (error) {
-      console.error("Authentication verification failed:", error);
+    if (!user.emailVerified) {
+      redirecting = true;
 
       try {
         await signOut(auth);
-      } catch (_) {}
+      } catch (error) {
+        console.error("Could not sign out unverified account:", error);
+      }
 
-      location.replace("./login.html?session=expired");
+      location.replace("./login.html?verify=1");
+      return;
     }
+
+    callback(user);
   });
 }
 
