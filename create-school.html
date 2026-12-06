@@ -1,13 +1,129 @@
 <!doctype html><html lang="en"><head><link rel="manifest" href="./manifest.json"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a35"><title>Create school | SCHOOL X</title><link rel="stylesheet" href="./assets/css/app.css"></head><body><div data-schoolx-shell></div>
 <main class="page"><div class="wrap"><section class="form-card" style="margin-top:10px"><div class="card"><div class="eyebrow">NEW WORKSPACE</div><h1 class="h1">Create a school workspace</h1><p class="sub">You can manage multiple schools from one verified SCHOOL X account. If you already have a school, return to My Workspaces instead.</p><p style="margin:16px 0"><a href="./dashboard.html">← Go to My Workspaces</a></p><div id="message" class="notice" role="status"></div><form id="form"><div class="field"><label for="schoolName">Official school name *</label><input id="schoolName" maxlength="120" required></div><div class="field"><label for="institutionType">Institution type *</label><select id="institutionType" required><option value="">Choose type</option><option value="nursery_primary_secondary">Nursery, Primary and Secondary</option><option value="higher_education">College, Polytechnic or University</option><option value="vocational_training">Vocational or Training Institution</option><option value="other">Other Institution</option></select></div><div class="field"><label for="country">Country</label><input id="country" value="Nigeria" required></div><div class="field"><label for="state">State / Region</label><input id="state" placeholder="e.g. Abia"></div><button id="submit" style="width:100%">Create workspace</button></form></div></section></div></main>
 <script type="module">
-import {auth,onAuthStateChanged} from "./assets/js/firebase.js";import {apiRequest} from "./assets/js/api.js";import {saveSelectedSchool,schoolUrl} from "./assets/js/school-context.js";import {requireVerifiedUser} from "./assets/js/app-shell.js";
-const $=id=>document.getElementById(id),msg=$("message"),form=$("form"),btn=$("submit");let user=null;
-function show(t,type){msg.textContent=t;msg.className="notice show "+type}
-requireVerifiedUser(u=>{user=u;});
-form.addEventListener("submit",async e=>{e.preventDefault();if(!user)return show("Please sign in with a verified account.","error");btn.disabled=true;btn.textContent="Creating…";
-try{const r=await apiRequest("/api/schools/create",{user,method:"POST",body:{schoolName:$("schoolName").value.trim(),institutionType:$("institutionType").value,country:$("country").value.trim(),state:$("state").value.trim()}});
-if(!r.school?.schoolId)throw new Error("The server did not return the new school ID.");saveSelectedSchool(r.school);show("School workspace created. Opening it now…","success");location.replace(schoolUrl("school-dashboard.html",r.school));
-}catch(err){show(err.message,"error");btn.disabled=false;btn.textContent="Create workspace";}
+
+import { auth } from "./assets/js/firebase.js";
+import { apiRequest } from "./assets/js/api.js";
+import {
+  saveSelectedSchool,
+  schoolUrl
+} from "./assets/js/school-context.js";
+import { requireVerifiedUser } from "./assets/js/app-shell.js";
+
+const $ = (id) => document.getElementById(id);
+
+const form = $("form");
+const message = $("message");
+const submitButton = $("submit");
+
+let currentUser = null;
+let isSubmitting = false;
+
+function showMessage(text, type = "error") {
+  message.textContent = text;
+  message.className = `notice show ${type}`;
+}
+
+function setLoading(loading) {
+  submitButton.disabled = loading;
+  submitButton.textContent = loading
+    ? "Creating workspace…"
+    : "Create workspace";
+}
+
+requireVerifiedUser((user) => {
+  currentUser = user;
 });
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (isSubmitting) return;
+
+  if (!currentUser) {
+    showMessage("Please sign in before creating a school workspace.");
+    return;
+  }
+
+  if (!currentUser.emailVerified) {
+    showMessage("Please verify your email address before continuing.");
+    return;
+  }
+
+  const schoolName = $("schoolName").value.trim();
+  const institutionType = $("institutionType").value;
+  const country = $("country").value.trim();
+  const state = $("state").value.trim();
+
+  if (schoolName.length < 2 || schoolName.length > 120) {
+    showMessage("Enter a valid official school name.");
+    return;
+  }
+
+  const allowedTypes = [
+    "nursery_primary_secondary",
+    "higher_education",
+    "vocational_training",
+    "other"
+  ];
+
+  if (!allowedTypes.includes(institutionType)) {
+    showMessage("Please select a valid institution type.");
+    return;
+  }
+
+  if (!country) {
+    showMessage("Please enter the school's country.");
+    return;
+  }
+
+  isSubmitting = true;
+  setLoading(true);
+  showMessage("Creating your school workspace. Please wait.", "info");
+
+  try {
+    const result = await apiRequest("/api/schools/create", {
+      user: currentUser,
+      method: "POST",
+      body: {
+        schoolName,
+        institutionType,
+        country,
+        state
+      }
+    });
+
+    const school = result?.school;
+
+    if (!school?.schoolId) {
+      throw new Error(
+        "The server did not return a valid school workspace. Please contact support before trying again."
+      );
+    }
+
+    saveSelectedSchool(school);
+
+    showMessage(
+      "Your school workspace has been created. Opening your dashboard…",
+      "success"
+    );
+
+    setTimeout(() => {
+      location.replace(
+        schoolUrl("school-dashboard.html", school)
+      );
+    }, 700);
+
+  } catch (error) {
+    console.error("School workspace creation failed:", error);
+
+    showMessage(
+      error?.message || "We could not create your school workspace. Please try again."
+    );
+
+    isSubmitting = false;
+    setLoading(false);
+  }
+});
+
 </script><script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body></html>
