@@ -44,57 +44,99 @@
     </p>
   </section>
 </main>
+
 <script type="module">
 import {
-  auth, signInWithEmailAndPassword, signInWithCustomToken,
-  sendEmailVerification, sendPasswordResetEmail
+  auth,
+  signInWithEmailAndPassword,
+  signInWithCustomToken,
+  sendEmailVerification,
+  sendPasswordResetEmail
 } from "./assets/js/firebase.js";
+
 import { apiRequest, API_BASE } from "./assets/js/api.js";
 
+import {
+  saveSelectedSchool,
+  schoolUrl
+} from "./assets/js/school-context.js";
+
 const $ = id => document.getElementById(id);
-const msg = $("message");
-const btn = $("submit");
+
+const message = $("message");
+const submitButton = $("submit");
+const resendButton = $("resend");
+
 let pendingUser = null;
 
-function show(message, type = "info") {
-  msg.textContent = message;
-  msg.className = "notice show " + type;
+function show(text, type = "info") {
+  message.textContent = text;
+  message.className = "notice show " + type;
+}
+
+function setLoading(loading) {
+  submitButton.disabled = loading;
+  submitButton.textContent = loading ? "Signing in…" : "Sign in";
 }
 
 async function signInWithSchoolId(identifier, password) {
-  const response = await fetch(`${API_BASE}/api/auth/school-id-login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ identifier, password })
-  });
+  const response = await fetch(
+    `${API_BASE}/api/auth/school-id-login`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ identifier, password })
+    }
+  );
+
   const result = await response.json().catch(() => ({}));
+
   if (!response.ok || !result.success || !result.customToken) {
-    const error = new Error(result.message || "School ID or password is incorrect.");
-    error.code = result.error || "school-id-login-failed";
+    const error = new Error(
+      result.message || "School ID or password is incorrect."
+    );
+
+    error.code = result.error || "SCHOOL_ID_LOGIN_FAILED";
     throw error;
   }
+
   return signInWithCustomToken(auth, result.customToken);
 }
 
 function getPortalDestination(role) {
-  if (role === "student") return "./student-portal.html";
-  if (["parent", "guardian", "parent_guardian"].includes(role)) return "./parent-portal.html";
-  if (role === "teacher") return "./dashboard.html";
-  return "./school-dashboard.html";
+  if (role === "student") {
+    return "student-portal.html";
+  }
+
+  if (["parent", "guardian", "parent_guardian"].includes(role)) {
+    return "parent-portal.html";
+  }
+
+  if (role === "teacher") {
+    return "dashboard.html";
+  }
+
+  return "school-dashboard.html";
 }
 
 async function finishLogin(user) {
-  show("Signed in. Checking your school access…", "success");
-  const data = await apiRequest("/api/schools", { user });
-  const schools = Array.isArray(data.schools) ? data.schools : [];
+  show("Signed in. Checking your school access…");
 
-  if (schools.length === 1) {
-    const school = schools[0];
-    sessionStorage.setItem("schoolXSelectedSchoolId", school.schoolId);
-    sessionStorage.setItem("schoolXSelectedSchoolName", school.schoolName || "My School");
-    location.replace(getPortalDestination(school.role) +
-      (getPortalDestination(school.role).includes("?") ? "&" : "?") +
-      "schoolId=" + encodeURIComponent(school.schoolId));
+  const data = await apiRequest("/api/schools", { user });
+
+  const schools = Array.isArray(data.schools)
+    ? data.schools
+    : [];
+
+  if (schools.length === 0) {
+    show(
+      "Your account is authenticated, but no active school membership is linked yet. Please contact your school administrator.",
+      "error"
+    );
+
+    setLoading(false);
     return;
   }
 
@@ -103,16 +145,20 @@ async function finishLogin(user) {
     return;
   }
 
-  show("Your account is authenticated, but no active school membership is linked yet. Please contact your school administrator.", "error");
-  btn.disabled = false;
-  btn.textContent = "Sign in";
+  const school = schools[0];
+
+  saveSelectedSchool(school);
+
+  const destination = getPortalDestination(school.role);
+
+  location.replace(schoolUrl(destination, school));
 }
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-  btn.disabled = true;
-  btn.textContent = "Signing in…";
-  $("resend").hidden = true;
+
+  setLoading(true);
+  resendButton.hidden = true;
   pendingUser = null;
 
   const identifier = $("identifier").value.trim();
@@ -120,65 +166,138 @@ $("loginForm").addEventListener("submit", async event => {
 
   try {
     let credential;
+
     if (identifier.includes("@")) {
-      credential = await signInWithEmailAndPassword(auth, identifier, password);
+      credential = await signInWithEmailAndPassword(
+        auth,
+        identifier.toLowerCase(),
+        password
+      );
+
       if (!credential.user.emailVerified) {
         pendingUser = credential.user;
-        $("resend").hidden = false;
-        show("Your email address is not verified. Verify it before accessing SCHOOL X.", "info");
-        btn.disabled = false;
-        btn.textContent = "Sign in";
+        resendButton.hidden = false;
+
+        show(
+          "Your email address has not been verified. Please verify it before accessing SCHOOL X.",
+          "info"
+        );
+
+        setLoading(false);
         return;
       }
     } else {
-      credential = await signInWithSchoolId(identifier, password);
+      credential = await signInWithSchoolId(
+        identifier,
+        password
+      );
     }
 
     await finishLogin(credential.user);
+
   } catch (error) {
+    console.error("SCHOOL X login error:", error);
+
     const messages = {
-      "auth/invalid-credential": "The email/School ID or password is incorrect.",
-      "auth/too-many-requests": "Too many attempts. Please wait and try again later.",
-      "auth/network-request-failed": "Network problem. Check your internet connection.",
-      "INVALID_LOGIN_CREDENTIALS": "The School ID or password is incorrect, or the account is not active.",
-      "SCHOOL_ID_LOGIN_UNAVAILABLE": "School ID sign-in is temporarily unavailable. Please try email sign-in or contact support."
+      "auth/invalid-credential":
+        "The email, School ID or password is incorrect.",
+
+      "auth/too-many-requests":
+        "Too many attempts. Please wait and try again later.",
+
+      "auth/network-request-failed":
+        "Network problem. Check your internet connection.",
+
+      "INVALID_LOGIN_CREDENTIALS":
+        "The School ID or password is incorrect, or the account is not active.",
+
+      "SCHOOL_ID_LOGIN_UNAVAILABLE":
+        "School ID sign-in is temporarily unavailable. Please try email sign-in or contact support."
     };
-    show(messages[error.code] || error.message || "Unable to sign in. Please try again.", "error");
-    btn.disabled = false;
-    btn.textContent = "Sign in";
+
+    show(
+      messages[error.code] ||
+      error.message ||
+      "Unable to sign in. Please try again.",
+      "error"
+    );
+
+    setLoading(false);
   }
 });
 
-$("resend").addEventListener("click", async () => {
-  if (!pendingUser) return;
+resendButton.addEventListener("click", async () => {
+  if (!pendingUser) {
+    show(
+      "Please sign in again before requesting another verification email.",
+      "error"
+    );
+    return;
+  }
+
+  resendButton.disabled = true;
+  resendButton.textContent = "Sending…";
+
   try {
     await sendEmailVerification(pendingUser, {
       url: "https://wisdomdigitalhub.github.io/school-x/login.html"
     });
-    show("Verification email sent. Check your inbox and spam folder.", "success");
+
+    show(
+      "Verification email sent. Check your inbox and spam folder.",
+      "success"
+    );
+
   } catch (error) {
-    show(error.message || "Could not send the verification email.", "error");
+    show(
+      error.message || "Could not send the verification email.",
+      "error"
+    );
+
+  } finally {
+    resendButton.disabled = false;
+    resendButton.textContent = "Resend verification email";
   }
 });
 
 $("forgot").addEventListener("click", async () => {
   const identifier = $("identifier").value.trim();
+
   if (!identifier || !identifier.includes("@")) {
-    show("For email password recovery, enter your email address above. If you use a School ID, contact your school administrator for a password reset.", "info");
+    show(
+      "Enter your email address to reset your password. If you use a School ID, contact your school administrator.",
+      "info"
+    );
     return;
   }
+
   try {
-    await sendPasswordResetEmail(auth, identifier);
-    show("Password reset email sent. Check your inbox and spam folder.", "success");
+    await sendPasswordResetEmail(
+      auth,
+      identifier.toLowerCase()
+    );
+
+    show(
+      "Password reset email sent. Check your inbox and spam folder.",
+      "success"
+    );
+
   } catch (error) {
-    show(error.message || "Could not send the password reset email.", "error");
+    show(
+      error.message || "Could not send the password reset email.",
+      "error"
+    );
   }
 });
 
 if (new URLSearchParams(location.search).get("verify") === "1") {
-  show("Please verify your email address, then sign in again.", "info");
+  show(
+    "Please verify your email address, then sign in again.",
+    "info"
+  );
 }
 </script>
+
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
